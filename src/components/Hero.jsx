@@ -1,38 +1,19 @@
-import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import mascotSvg from '../assets/images/fh_mascot.svg';
+import React, { useRef } from 'react';
+import { motion, MotionConfig } from 'motion/react';
 import Aurora from './Aurora';
 import GradientText from './GradientText';
 import BlurText from './BlurText';
+import Meteor from './Meteor';
 
 export default function Hero() {
-  const tiltRef = useRef(null);
-  const [tiltStyle, setTiltStyle] = useState({});
-
-  // Mouse 3D perspective tilt matching Claude prototype
-  const handlePointerMove = (e) => {
-    if (!tiltRef.current) return;
-    const rect = tiltRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) / window.innerWidth;
-    const y = (e.clientY - rect.top - rect.height / 2) / window.innerHeight;
-    setTiltStyle({
-      transform: `perspective(700px) rotateY(${x * 24}deg) rotateX(${-y * 24}deg)`,
-    });
-  };
-
-  const handlePointerLeave = () => {
-    setTiltStyle({
-      transform: 'perspective(700px) rotateY(0deg) rotateX(0deg)',
-    });
-  };
+  const meteorAnchorRef = useRef(null);
 
   return (
-    <section
-      className="hero relative overflow-hidden bg-[#141414]"
-      style={{ backgroundColor: '#141414' }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-    >
+    <MotionConfig reducedMotion="user">
+      <section
+        className="hero relative overflow-hidden bg-[#141414]"
+        style={{ backgroundColor: '#141414' }}
+      >
       {/* Full-screen Aurora Background */}
       <div
         className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-[#141414]"
@@ -51,6 +32,16 @@ export default function Hero() {
           brightness={0.6}
         />
       </div>
+
+      {/* Full-screen Interactive 3D Meteor + Screen-wide Embers Layer */}
+      <motion.div
+        initial={{ filter: 'blur(10px)', opacity: 0 }}
+        animate={{ filter: 'blur(0px)', opacity: 1 }}
+        transition={{ duration: 0.85, delay: 0.2, ease: [0.33, 1, 0.68, 1] }}
+        className="absolute inset-0 pointer-events-none z-[1]"
+      >
+        <Meteor anchorRef={meteorAnchorRef} />
+      </motion.div>
 
       <div className="wrap relative z-10">
         {/* Main Hero Grid: 60% Title Section / 40% Placeholder & Content Section */}
@@ -118,57 +109,17 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column (40%): Visual Card + Studio lead & CTA buttons aligned together */}
-          <div className="flex flex-col justify-center items-start gap-5 max-w-md w-full">
-            {/* Visual Card with rounded corners & Flame mascot */}
-            <motion.div
-              initial={{ filter: 'blur(12px)', opacity: 0, y: -40 }}
-              animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.25, ease: [0.33, 1, 0.68, 1] }}
-              className="w-full flex justify-start"
-            >
-              <div
-                ref={tiltRef}
-                className="ph"
-                id="tilt"
-                aria-hidden="true"
-                style={{
-                  ...tiltStyle,
-                  background: '#FFFFFF',
-                  borderRadius: '28px',
-                  aspectRatio: '1.25 / 1',
-                  padding: '20px 24px',
-                  width: 'min(270px, 85%)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 16px 36px rgba(0,0,0,0.45)',
-                  cursor: 'pointer',
-                }}
-              >
-                <img
-                  src={mascotSvg}
-                  alt="Flame Head Mascot"
-                  className="w-24 sm:w-28 h-auto drop-shadow-md select-none transition-transform duration-200 hover:scale-105"
-                />
-                <BlurText
-                  text="FLAME HEAD"
-                  effect="blur"
-                  animateBy="letters"
-                  direction="top"
-                  delay={30}
-                  initialDelay={450}
-                  stepDuration={0.25}
-                  className="mt-2 text-base sm:text-lg font-bold tracking-tight text-[#141414] select-none justify-center"
-                  style={{ fontFamily: '"LT Wave", sans-serif', fontWeight: 700 }}
-                  as="span"
-                />
-              </div>
-            </motion.div>
+          {/* Right Column (40%): Horizontal anchor for 3D Meteor + Studio lead & CTA buttons */}
+          <div className="flex flex-col justify-center lg:self-stretch lg:justify-end lg:pb-4 items-start gap-4 max-w-md w-full">
+            {/* Anchor slot preserving horizontal position (and vertical spacing on mobile) */}
+            <div
+              ref={meteorAnchorRef}
+              aria-hidden="true"
+              className="w-full h-[270px] sm:h-[330px] lg:h-0 pointer-events-none"
+            />
 
-            {/* Studio Lead Description & Actions - strictly aligned with each other */}
-            <div className="side text-left w-full">
+            {/* Studio Lead Description & Actions */}
+            <div className="side relative z-10 text-left w-full">
               <BlurText
                 text="Flame Head is a design studio from Kerala, India. We are your design solution for brands, ideas and everything in between."
                 effect="blur"
@@ -223,5 +174,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

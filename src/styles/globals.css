@@ -223,16 +223,16 @@ header#top .wrap:after {
   gap: 14px;
 }
 .pill-bar .hr .btn {
-  height: 38px;
-  padding: 0 18px;
-  font-size: 13.5px;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
   border-radius: 9999px;
   min-width: auto;
   white-space: nowrap;
 }
 .pill-bar .burger {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
 }
 .logo {
   display: flex;

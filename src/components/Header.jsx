@@ -85,8 +85,8 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
       className="fixed top-3.5 sm:top-4 z-50 pointer-events-none"
       style={{
         left: 'max(var(--px), calc((100vw - 1440px) / 2))',
-        width: isCircle ? '54px' : 'min(calc(100vw - (var(--px) * 2)), 1380px)',
-        maxWidth: isCircle ? '54px' : '1380px',
+        width: isCircle ? '66px' : 'min(calc(100vw - (var(--px) * 2)), 1380px)',
+        maxWidth: isCircle ? '66px' : '1380px',
         transition: isExpanded
           ? 'width 0.48s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.48s cubic-bezier(0.16, 1, 0.3, 1)'
           : 'none',
@@ -95,9 +95,9 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
       <div
         className="pill-bar pointer-events-auto select-none flex items-center justify-between overflow-hidden shadow-2xl"
         style={{
-          height: '54px',
+          height: '66px',
           width: '100%',
-          transform: isOffScreen ? 'translateY(-90px)' : 'translateY(0)',
+          transform: isOffScreen ? 'translateY(-110px)' : 'translateY(0)',
           opacity: isOffScreen ? 0 : 1,
           transition: isDropping
             ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease'
@@ -106,31 +106,31 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
               : isExpanded
                 ? 'padding 0.35s ease, transform 0.25s ease, opacity 0.2s ease'
                 : 'none',
-          padding: isCircle ? '0' : '0 12px 0 6px',
+          padding: isCircle ? '0' : '0 16px 0 8px',
         }}
       >
         {/* Logo Group (Mascot Icon + Brand Text) */}
         <a
-          className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 focus:outline-none"
+          className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 focus:outline-none"
           href="#top"
           aria-label="Flame Head Home"
         >
           {/* Mascot in circle container */}
-          <div className="w-[52px] h-[52px] flex items-center justify-center flex-shrink-0">
+          <div className="w-[64px] h-[64px] flex items-center justify-center flex-shrink-0">
             <img
               src={mascotSvg}
               alt="Flame Head Mascot"
-              width="32"
-              height="39"
-              className="w-[28px] sm:w-[32px] h-auto object-contain transition-transform duration-300 hover:scale-105"
+              width="38"
+              height="46"
+              className="w-[34px] sm:w-[38px] h-auto object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
 
           {/* Brand text: unfolds as pill expands */}
           <span
-            className={`font-bold tracking-tight text-[#FFF4E8] text-base sm:text-[19px] whitespace-nowrap overflow-hidden transition-all duration-300 ${
+            className={`font-bold tracking-tight text-[#FFF4E8] text-[clamp(24px,7.2vw,31px)] sm:text-[34px] leading-none whitespace-nowrap overflow-hidden transition-all duration-300 ${
               isExpanded
-                ? 'opacity-100 max-w-[200px] ml-1'
+                ? 'opacity-100 max-w-[340px] ml-1'
                 : 'opacity-0 max-w-0 pointer-events-none ml-0'
             }`}
             style={{ fontFamily: '"LT Wave", sans-serif', fontWeight: 700 }}
@@ -141,7 +141,7 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
 
         {/* Right Controls: Clock, CTA button, Burger menu */}
         <div
-          className={`hr flex items-center gap-3 sm:gap-4 flex-shrink-0 transition-all duration-300 ${
+          className={`hr flex items-center gap-4 sm:gap-5 flex-shrink-0 transition-all duration-300 ${
             isExpanded
               ? 'opacity-100 translate-x-0'
               : 'opacity-0 translate-x-6 pointer-events-none'
@@ -149,17 +149,17 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
         >
           {/* Kochi Clock */}
           <div
-            className="clock text-right text-[12px] sm:text-[13px] leading-tight text-[#C2B8AD] hidden md:block"
+            className="clock text-right text-[13px] sm:text-[14.5px] leading-tight text-[#C2B8AD] hidden md:block"
             style={{ fontFamily: 'var(--label)' }}
           >
             {kochiTime}
             <br />
-            <span className="text-[#827970] text-[11px]">Kochi</span>
+            <span className="text-[#827970] text-[12px]">Kochi</span>
           </div>
 
           {/* Start a Project Button */}
           <a
-            className="btn btn-p rounded-full !h-[38px] !px-4 sm:!px-5 text-xs sm:text-[13.5px] font-medium tracking-wide shadow-md hover:scale-[1.02] transition-transform hidden sm:inline-flex"
+            className="btn btn-p rounded-full !h-[44px] !px-5 sm:!px-6 text-[13px] sm:text-[15px] font-medium tracking-wide shadow-md hover:scale-[1.02] transition-transform hidden sm:inline-flex"
             href="#contact"
           >
             Start a Project →
@@ -167,25 +167,25 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
 
           {/* Hamburger Button with visible icon */}
           <button
-            className={`burger ${isMenuOpen ? 'on' : ''} !w-[38px] !h-[38px] flex flex-col items-center justify-center gap-[5px] focus:outline-none`}
+            className={`burger ${isMenuOpen ? 'on' : ''} !w-[44px] !h-[44px] flex flex-col items-center justify-center gap-[6px] focus:outline-none`}
             id="bg"
             aria-label="menu"
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <span
-              className={`block h-[2px] w-[18px] sm:w-[20px] bg-[#FFF4E8] rounded-full transition-all duration-300 origin-center ${
-                isMenuOpen ? 'translate-y-[7px] rotate-45' : ''
+              className={`block h-[2.5px] w-[22px] sm:w-[24px] bg-[#FFF4E8] rounded-full transition-all duration-300 origin-center ${
+                isMenuOpen ? 'translate-y-[8.5px] rotate-45' : ''
               }`}
             />
             <span
-              className={`block h-[2px] w-[18px] sm:w-[20px] bg-[#FFF4E8] rounded-full transition-all duration-200 ${
+              className={`block h-[2.5px] w-[22px] sm:w-[24px] bg-[#FFF4E8] rounded-full transition-all duration-200 ${
                 isMenuOpen ? 'opacity-0 scale-x-0' : 'opacity-100'
               }`}
             />
             <span
-              className={`block h-[2px] w-[18px] sm:w-[20px] bg-[#FFF4E8] rounded-full transition-all duration-300 origin-center ${
-                isMenuOpen ? '-translate-y-[7px] -rotate-45' : ''
+              className={`block h-[2.5px] w-[22px] sm:w-[24px] bg-[#FFF4E8] rounded-full transition-all duration-300 origin-center ${
+                isMenuOpen ? '-translate-y-[8.5px] -rotate-45' : ''
               }`}
             />
           </button>
