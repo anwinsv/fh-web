@@ -41,23 +41,28 @@ export default function BrandShowcase() {
   const cur = brands[selectedBrand];
 
   return (
-    <section className="relative min-h-[90vh] bg-[#141414] text-[#FFF4E8] py-20 flex flex-col justify-between overflow-hidden border-b border-[#FFF4E8]/20">
-      {/* Background with Dark Texture & Accent Glow */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-30 transition-transform duration-700 ease-out"
-        style={{
-          backgroundImage: `url(${brandBg})`,
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/90 via-[#141414]/75 to-[#141414] pointer-events-none" />
+    <section
+      id="showcase"
+      className="relative min-h-screen md:min-h-[135vh] bg-[#141414] text-[#FFF4E8] border-b border-[#FFF4E8]/20"
+    >
+      {/* Sticky Fullscreen Viewport so scrolling holds Showcase cleanly at 100vh without top/bottom bleed */}
+      <div className="md:sticky md:top-0 relative min-h-screen w-full flex flex-col justify-between overflow-hidden">
+        {/* Background with Dark Texture & Accent Glow */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30 transition-transform duration-700 ease-out"
+          style={{
+            backgroundImage: `url(${brandBg})`,
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/90 via-[#141414]/75 to-[#141414] pointer-events-none" />
 
-      {/* Main Content Area */}
-      <div className="wrap relative z-10 w-full flex-1 flex flex-col justify-between">
+        {/* Main Content Area — matches Introduction section full-screen sizing */}
+        <div className="wrap relative z-10 w-full flex-1 min-h-screen py-6 md:py-8 flex flex-col justify-between">
         {/* Top Bar: Section Tag & Brand Index Tabs */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-[#FFF4E8]/20">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-4 md:pb-6 border-b border-[#FFF4E8]/20">
           <div className="flex items-center gap-3 font-mono text-xs text-[#827970]">
             <span className="font-bold text-[#E5372A]">03</span>
-            <span className="uppercase tracking-wider">&lt;showcase&gt;</span>
+            <span className="tracking-wider">&lt;show_case&gt;</span>
           </div>
 
           {/* Interactive Index Pills */}
@@ -86,7 +91,7 @@ export default function BrandShowcase() {
         </div>
 
         {/* Dynamic Project Presentation Card */}
-        <div className="my-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end transition-opacity duration-300">
+        <div className="my-auto py-8 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end transition-opacity duration-300">
           {/* Left Column: Project Name & Description - Using LT Wave (var(--text)) as in Claude HTML */}
           <div className="lg:col-span-8 flex flex-col gap-4">
             <span className="font-mono text-xs uppercase tracking-widest text-[#FDA83A]">
@@ -133,6 +138,7 @@ export default function BrandShowcase() {
         <div className="pt-6 border-t border-[#FFF4E8]/20 flex justify-between items-center font-mono text-xs text-[#827970]">
           <span>Brand Showcase Interactive Portfolio</span>
           <span>Switch index to cycle cases</span>
+        </div>
         </div>
       </div>
     </section>

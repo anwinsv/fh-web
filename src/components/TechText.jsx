@@ -136,6 +136,7 @@ const TechText = ({
     let cursor = '';
     let introClock = 0;
     let introKind = '';
+    let introStarted = false;
     let introducing = false;
     let fontsReady = !document.fonts;
     let guideAlpha = 0;
@@ -735,11 +736,17 @@ const TechText = ({
         introClock = 0;
       }
       const introOn = introKind !== 'none' && !reducedMotion && glyphs.length > 0;
-      if (introOn && fontsReady) introClock += dt;
-      const progress = introOn ? clamp01((introClock - INTRO_DELAY) / Math.max(0.3, s.introDuration)) : 1;
+      if (introOn && fontsReady && introStarted) introClock += dt;
+      const progress = introOn
+        ? introStarted
+          ? clamp01((introClock - INTRO_DELAY) / Math.max(0.3, s.introDuration))
+          : 0
+        : 1;
       introducing = introOn && progress < 1;
 
-      const sweeping = !introducing && s.sweep && !reducedMotion && !pointer.inside && dragging < 0;
+      const pointerOnGlyph = pointer.inside && glyphAt(pointer.x, pointer.y) >= 0;
+      const pointerActive = s.reveal === 'area' ? pointer.inside : pointerOnGlyph;
+      const sweeping = !introducing && s.sweep && !reducedMotion && !pointerActive && dragging < 0;
       if (sweeping) clock += dt * s.speed;
       pulse += dt;
       let targetX = pointer.x;
@@ -748,13 +755,13 @@ const TechText = ({
         targetX = view.left + (view.right - view.left) * (0.5 - 0.5 * Math.cos(clock * 0.45));
         targetY = view.top + (view.bottom - view.top) * (0.45 + 0.1 * Math.sin(clock * 0.8));
       }
-      const active = !introducing && (pointer.inside || sweeping || dragging >= 0);
+      const active = !introducing && (pointerActive || sweeping || dragging >= 0);
       if (active && !placed) {
         lens.x = targetX;
         lens.y = targetY;
       }
       if (active) {
-        const lag = pointer.inside ? 0.05 : 0.22;
+        const lag = pointerActive ? 0.05 : 0.22;
         lens.x = approach(lens.x, targetX, dt, lag);
         lens.y = approach(lens.y, targetY, dt, lag);
       }
@@ -845,7 +852,7 @@ const TechText = ({
 
       guideAlpha = approach(guideAlpha, s.guides && !introducing && (focus >= 0 || presence > 0.4) ? 1 : 0, dt, 0.14);
 
-      const hovering = !introducing && focus >= 0 && pointer.inside;
+      const hovering = !introducing && focus >= 0 && pointerOnGlyph;
       const nextCursor =
         dragging >= 0 ? 'grabbing' : hovering && s.draggable ? 'grab' : hovering && s.clickKick ? 'pointer' : '';
       if (nextCursor !== cursor) {
@@ -903,7 +910,7 @@ const TechText = ({
 
       const settling =
         moving ||
-        introducing ||
+        (introducing && introStarted && fontsReady) ||
         kicks.length > 0 ||
         (guideAlpha > 0.005 && guideAlpha < 0.995) ||
         Math.abs(presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0)) > 0.002 ||
@@ -988,18 +995,19 @@ const TechText = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     window.addEventListener('resize', resize, { passive: true });
-    let wasIntersecting = false;
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        const isNowVisible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
-        if (isNowVisible && !wasIntersecting) {
+        visible = entry.isIntersecting;
+        if (!entry.isIntersecting) {
+          introStarted = false;
+          introClock = 0;
+        } else if (entry.intersectionRatio >= 0.15 && !introStarted) {
+          introStarted = true;
           introClock = 0;
         }
-        wasIntersecting = isNowVisible;
-        visible = entry.isIntersecting;
         wake();
       },
-      { threshold: [0, 0.1, 0.3] }
+      { threshold: [0, 0.15, 0.3] }
     );
     intersectionObserver.observe(container);
     const themeObserver = new MutationObserver(wake);
