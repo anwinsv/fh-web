@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="touch relative bg-[#000000] text-[#FFF4E8] overflow-hidden border-t border-[#FFF4E8]/20"
+      className="touch relative min-h-screen flex flex-col justify-between bg-[#000000] text-[#FFF4E8] overflow-hidden border-t border-[#FFF4E8]/20"
       style={{
         background: '#000',
       }}
@@ -37,7 +37,7 @@ export default function Contact() {
         }}
       />
 
-      <div className="wrap relative z-10 pt-[90px] pb-9 grid gap-11 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <div className="wrap relative z-10 w-full flex-1 min-h-screen pt-[90px] pb-9 grid gap-11 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]">
         {/* Top Header Statement */}
         <div className="hd lg:col-span-2">
           <h2

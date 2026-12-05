@@ -556,3 +556,8 @@ header#top .wrap:after {
 .proc {
   background: radial-gradient(circle, rgba(255, 244, 232, 0.12) 1px, rgba(20, 20, 20, 0) 1.5px) 0 0/28px 28px, var(--canvas);
 }
+
+/* Services Rotating Title Accent */
+.services-rotating-title .text-rotate-word:last-child {
+  color: #E5372A;
+}
