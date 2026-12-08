@@ -561,3 +561,16 @@ header#top .wrap:after {
 .services-rotating-title .text-rotate-word:last-child {
   color: #E5372A;
 }
+
+/* Contact Section — Match standard section edge spacing (24px / 32px) */
+.touch .wrap {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .touch .wrap {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}

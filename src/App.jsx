@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Preloader from './components/Preloader';
 import Header from './components/Header';
 import MenuOverlay from './components/MenuOverlay';
 import Hero from './components/Hero';
@@ -13,6 +14,17 @@ import Contact from './components/Contact';
 
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
+  const lenisRef = useRef(null);
+
+  const handleHeroStart = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
+  const handlePreloaderDone = useCallback(() => {
+    setShowPreloader(false);
+  }, []);
 
   // Initialize Lenis smooth scroll
   useEffect(() => {
@@ -21,6 +33,8 @@ export default function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
+    lenis.stop();
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -34,20 +48,32 @@ export default function App() {
     return () => {
       cancelAnimationFrame(animationFrameId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (showPreloader) lenisRef.current.stop();
+    else lenisRef.current.start();
+  }, [showPreloader]);
+
   return (
     <div className="min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]">
+      {/* Initial Preloader Screen (< 3s) */}
+      {showPreloader && (
+        <Preloader onHeroStart={handleHeroStart} onComplete={handlePreloaderDone} />
+      )}
+
       {/* Navigation Header */}
-      <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+      <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} ready={heroReady} />
 
       {/* Fullscreen Mobile/Desktop Overlay Menu */}
       <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       {/* Main Sections */}
       <main id="top">
-        <Hero />
+        <Hero ready={heroReady} />
         <Introduction />
         <Process />
         <ShowcaseTransition />

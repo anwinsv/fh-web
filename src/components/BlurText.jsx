@@ -258,6 +258,7 @@ const BlurText = ({
 
   useEffect(() => {
     if (phase !== 'from') return undefined;
+    if (trigger === 'manual') return undefined;
     if (trigger === 'load') {
       setPhase('in');
       return undefined;

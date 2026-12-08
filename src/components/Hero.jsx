@@ -5,7 +5,7 @@ import GradientText from './GradientText';
 import BlurText from './BlurText';
 import Meteor from './Meteor';
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const meteorAnchorRef = useRef(null);
 
   return (
@@ -35,9 +35,13 @@ export default function Hero() {
 
       {/* Full-screen Interactive 3D Meteor + Screen-wide Embers Layer */}
       <motion.div
-        initial={{ filter: 'blur(10px)', opacity: 0 }}
-        animate={{ filter: 'blur(0px)', opacity: 1 }}
-        transition={{ duration: 0.85, delay: 0.2, ease: [0.33, 1, 0.68, 1] }}
+        initial={{ filter: 'blur(10px)', opacity: 0, scale: 0.96 }}
+        animate={
+          ready
+            ? { filter: 'blur(0px)', opacity: 1, scale: 1 }
+            : { filter: 'blur(10px)', opacity: 0, scale: 0.96 }
+        }
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0 pointer-events-none z-[1]"
       >
         <Meteor anchorRef={meteorAnchorRef} />
@@ -53,9 +57,12 @@ export default function Hero() {
                 text="one spark away"
                 effect="blur"
                 animateBy="words"
-                direction="top"
-                delay={100}
-                stepDuration={0.35}
+                direction="bottom"
+                distance={40}
+                blur={10}
+                trigger={ready ? 'load' : 'manual'}
+                delay={60}
+                stepDuration={0.3}
                 className="justify-end whitespace-nowrap"
                 as="span"
               />
@@ -63,10 +70,13 @@ export default function Hero() {
                 text="from extraordinary"
                 effect="blur"
                 animateBy="words"
-                direction="top"
-                delay={120}
-                initialDelay={320}
-                stepDuration={0.35}
+                direction="bottom"
+                distance={40}
+                blur={10}
+                trigger={ready ? 'load' : 'manual'}
+                delay={80}
+                initialDelay={160}
+                stepDuration={0.3}
                 className="justify-end whitespace-nowrap items-baseline"
                 as="span"
                 renderWord={(wordIndex, content, wordText) => {
@@ -91,18 +101,25 @@ export default function Hero() {
             </h1>
             <motion.div
               className="tag"
-              initial={{ opacity: 0, filter: 'blur(8px)', y: -20 }}
-              animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-              transition={{ duration: 0.65, delay: 0.5, ease: [0.33, 1, 0.68, 1] }}
+              initial={{ opacity: 0, filter: 'blur(10px)', y: 40 }}
+              animate={
+                ready
+                  ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+                  : { opacity: 0, filter: 'blur(10px)', y: 40 }
+              }
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <BlurText
                 text="Giving ideas a look, a voice and a life of their own."
                 effect="blur"
                 animateBy="words"
-                direction="top"
-                delay={35}
-                initialDelay={550}
-                stepDuration={0.3}
+                direction="bottom"
+                distance={40}
+                blur={10}
+                trigger={ready ? 'load' : 'manual'}
+                delay={25}
+                initialDelay={220}
+                stepDuration={0.25}
                 className="justify-end"
                 as="span"
               />
@@ -124,26 +141,37 @@ export default function Hero() {
                 text="Flame Head is a design studio from Kerala, India. We are your design solution for brands, ideas and everything in between."
                 effect="blur"
                 animateBy="words"
-                direction="top"
-                delay={25}
-                initialDelay={400}
-                stepDuration={0.3}
+                direction="bottom"
+                distance={40}
+                blur={10}
+                trigger={ready ? 'load' : 'manual'}
+                delay={15}
+                initialDelay={180}
+                stepDuration={0.28}
                 className="lead text-[#C2B8AD]"
                 as="p"
               />
               <motion.div
                 className="cta flex flex-wrap gap-3.5 mt-4 justify-start"
-                initial={{ filter: 'blur(10px)', opacity: 0, y: -25 }}
-                animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.65, ease: [0.33, 1, 0.68, 1] }}
+                initial={{ filter: 'blur(10px)', opacity: 0, y: 40 }}
+                animate={
+                  ready
+                    ? { filter: 'blur(0px)', opacity: 1, y: 0 }
+                    : { filter: 'blur(10px)', opacity: 0, y: 40 }
+                }
+                transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <a className="btn btn-p" href="#showcase">
                   <BlurText
                     text="View our works"
                     effect="blur"
-                    direction="top"
-                    delay={35}
-                    initialDelay={700}
+                    direction="bottom"
+                    distance={40}
+                    blur={10}
+                    trigger={ready ? 'load' : 'manual'}
+                    delay={25}
+                    initialDelay={340}
+                    stepDuration={0.25}
                     as="span"
                   />
                 </a>
@@ -151,9 +179,13 @@ export default function Hero() {
                   <BlurText
                     text="Kickstart your idea"
                     effect="blur"
-                    direction="top"
-                    delay={35}
-                    initialDelay={770}
+                    direction="bottom"
+                    distance={40}
+                    blur={10}
+                    trigger={ready ? 'load' : 'manual'}
+                    delay={25}
+                    initialDelay={400}
+                    stepDuration={0.25}
                     as="span"
                   />
                 </a>

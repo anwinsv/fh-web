@@ -1,0 +1,248 @@
+@property --r {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -35%;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.preloader--reduced {
+  background-color: #141414;
+}
+
+.preloader--revealing {
+  pointer-events: none;
+}
+
+/* Backdrop container holds #141414 base + firelight glow + radial clear */
+.preloader__stage {
+  position: absolute;
+  inset: 0;
+  background-color: #141414;
+  will-change: opacity;
+  animation: preloader-stage-exit 0.6s ease-out 2.85s forwards;
+}
+
+/* Expanding firelight glow centered behind the 180px logo circle */
+.preloader__glow-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform: scale(0.6);
+  opacity: 0;
+  animation: preloader-glow-grow 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.preloader__glow {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fda83a 0%, #f36f21 30%, #e5372a 55%, transparent 72%);
+  will-change: transform, opacity;
+  animation: preloader-glow-flicker 0.8s ease-in-out 0.3s alternate infinite;
+}
+
+/* Radial wipe pushing glow outward to #141414 (1600ms - 3000ms) */
+.preloader__radial-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle farthest-corner at 50% 50%,
+    #141414 var(--r),
+    transparent calc(var(--r) + 30%)
+  );
+  animation: preloader-radial-wipe 1.4s cubic-bezier(0.45, 0, 0.55, 1) 1.6s forwards;
+}
+
+/* Fallback for browsers without CSS @property support */
+.preloader__radial-fade--fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #141414;
+  opacity: 0;
+  will-change: opacity;
+  animation: preloader-fallback-fade 1.4s ease-in-out 1.6s forwards;
+}
+
+/* 180px centered frosted-glass logo badge */
+.preloader__badge {
+  position: relative;
+  z-index: 10;
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.8);
+  will-change: transform, opacity;
+  animation:
+    preloader-badge-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards,
+    preloader-badge-out 1s cubic-bezier(0.4, 0, 0.2, 1) 2.8s forwards;
+}
+
+.preloader__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 16px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0.8;
+}
+
+.preloader__ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  padding: 3px;
+  background: conic-gradient(from 0deg, #f36f21, #e5372a, #fda83a, #f36f21);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  will-change: transform;
+  animation: preloader-ring-spin 2s linear infinite;
+}
+
+.preloader__logo {
+  position: relative;
+  z-index: 1;
+  height: 104px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.28));
+}
+
+/* Reduced motion: simple 300ms fade out without transforms or spin */
+.preloader--reduced .preloader__stage,
+.preloader--reduced .preloader__glow-wrap,
+.preloader--reduced .preloader__radial-fade,
+.preloader--reduced .preloader__radial-fade--fallback {
+  display: none;
+}
+
+.preloader--reduced {
+  animation: preloader-reduced-fade 0.3s ease-out forwards;
+}
+
+.preloader--reduced .preloader__badge {
+  opacity: 1;
+  transform: scale(1);
+  animation: none;
+}
+
+.preloader--reduced .preloader__ring {
+  animation: none;
+}
+
+@keyframes preloader-badge-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloader-badge-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes preloader-glow-grow {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(10);
+  }
+}
+
+@keyframes preloader-glow-flicker {
+  0% {
+    opacity: 0.86;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes preloader-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloader-radial-wipe {
+  0% {
+    --r: -35%;
+  }
+  100% {
+    --r: 105%;
+  }
+}
+
+@keyframes preloader-fallback-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-stage-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes preloader-reduced-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
