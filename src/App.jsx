@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Preloader from './components/Preloader';
+import { ActivePreloader } from './preloaders';
 import Header from './components/Header';
 import MenuOverlay from './components/MenuOverlay';
 import Hero from './components/Hero';
@@ -60,9 +60,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]">
-      {/* Initial Preloader Screen (< 3s) */}
+      {/* Initial Preloader Screen */}
       {showPreloader && (
-        <Preloader onHeroStart={handleHeroStart} onComplete={handlePreloaderDone} />
+        <ActivePreloader onHeroStart={handleHeroStart} onComplete={handlePreloaderDone} />
       )}
 
       {/* Navigation Header */}

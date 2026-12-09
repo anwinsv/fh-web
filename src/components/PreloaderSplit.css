@@ -1,0 +1,173 @@
+/* Preloader C – "Split reveal"
+   Pure CSS timeline, 4000ms total. Every class is namespaced `pl-` so it
+   cannot collide with the existing Preloader.css.
+
+   Timeline (ms):
+     100-500    glass circle + logo fade in
+     550-1200   white lines grow from the circle to both screen edges
+     1200-1550  circle outline turns to the gradient (outline only)
+     1550-2300  gradient spreads along both lines, circle -> edges
+     2400-2700  logo + circle fade out
+     2700-3050  line ends extend inward and meet -> one single line
+     3100-3900  top half slides up, bottom half slides down (hero revealed)
+     4000       unmount (done in JS)                                       */
+
+.pl-split {
+  --pl-bg: #141414;
+  --pl-primary: #F36F21;
+  --pl-secondary: #E5372A;
+  --pl-tertiary: #FDA83A;
+  --pl-orb: clamp(120px, 22vw, 180px);          /* circle diameter */
+  --pl-gap: calc(var(--pl-orb) / 2 + 10px);     /* circle radius + 10px breathing room */
+  --pl-line: 2px;                               /* thickness of each half's line (2 halves = 4px) */
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;       /* block clicks while loading */
+  overflow: hidden;
+}
+
+/* ---------- the two halves ---------- */
+.pl-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% + 1px);   /* 1px overlap hides the seam */
+  background: var(--pl-bg);
+  will-change: transform;
+}
+.pl-top    { top: 0;    animation: pl-slide-up   4s both; }
+.pl-bottom { bottom: 0; animation: pl-slide-down 4s both; }
+
+/* ---------- lines (each half owns the line on its inner edge) ---------- */
+.pl-ln,
+.pl-gl {
+  position: absolute;
+  height: var(--pl-line);
+  display: block;
+}
+.pl-top    .pl-ln, .pl-top    .pl-gl { bottom: 1px; }
+.pl-bottom .pl-ln, .pl-bottom .pl-gl { top: 1px; }
+
+/* start collapsed at the circle edge (zero width) */
+.pl-ln.pl-l, .pl-gl.pl-l { left:  calc(50% - var(--pl-gap)); right: calc(50% + var(--pl-gap)); }
+.pl-ln.pl-r, .pl-gl.pl-r { right: calc(50% - var(--pl-gap)); left:  calc(50% + var(--pl-gap)); }
+
+.pl-ln { background: #fff; }
+.pl-gl.pl-l { background: linear-gradient(to left,  var(--pl-tertiary), var(--pl-primary) 45%, var(--pl-secondary)); }
+.pl-gl.pl-r { background: linear-gradient(to right, var(--pl-tertiary), var(--pl-primary) 45%, var(--pl-secondary)); }
+
+/* "grow" animates the OUTER end, "join" animates the INNER end */
+.pl-ln.pl-l { animation: pl-ln-l 4s both, pl-join-l 4s both; }
+.pl-ln.pl-r { animation: pl-ln-r 4s both, pl-join-r 4s both; }
+.pl-gl.pl-l { animation: pl-gl-l 4s both, pl-join-l 4s both; }
+.pl-gl.pl-r { animation: pl-gl-r 4s both, pl-join-r 4s both; }
+
+/* ---------- glass circle + logo + gradient outline ---------- */
+.pl-orb-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--pl-orb);
+  height: var(--pl-orb);
+  margin: calc(var(--pl-orb) / -2) 0 0 calc(var(--pl-orb) / -2);
+  opacity: 0;
+  animation: pl-orb 4s both;
+}
+.pl-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0.8;  /* glass at 80% */
+  background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.04));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+}
+.pl-logo {
+  position: relative;
+  height: calc(var(--pl-orb) * .58);
+  width: auto;
+  display: block;
+}
+/* gradient outline ONLY – no glow, no spread */
+.pl-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--pl-primary), var(--pl-secondary), var(--pl-tertiary), var(--pl-primary));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  animation: pl-ring 4s both, pl-spin 3s linear infinite;
+}
+
+/* ---------- keyframes (percentages of 4000ms) ---------- */
+@keyframes pl-orb {
+  0%, 2.5%   { opacity: 0; transform: scale(.85); }
+  12.5%, 60% { opacity: 1; transform: scale(1); }
+  67.5%, 100%{ opacity: 0; transform: scale(1); }
+}
+@keyframes pl-ring {
+  0%, 30%     { opacity: 0; }
+  38.75%, 100%{ opacity: 1; }
+}
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+
+/* white lines grow outward from the circle: 550 -> 1200ms */
+@keyframes pl-ln-l {
+  0%, 13.75% { left: calc(50% - var(--pl-gap)); animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+  30%, 100%  { left: 0; }
+}
+@keyframes pl-ln-r {
+  0%, 13.75% { right: calc(50% - var(--pl-gap)); animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+  30%, 100%  { right: 0; }
+}
+/* gradient spreads outward over the white lines: 1550 -> 2300ms */
+@keyframes pl-gl-l {
+  0%, 38.75% { left: calc(50% - var(--pl-gap)); animation-timing-function: cubic-bezier(.3,.6,.2,1); }
+  57.5%, 100%{ left: 0; }
+}
+@keyframes pl-gl-r {
+  0%, 38.75% { right: calc(50% - var(--pl-gap)); animation-timing-function: cubic-bezier(.3,.6,.2,1); }
+  57.5%, 100%{ right: 0; }
+}
+/* inner ends extend to the centre and meet: 2700 -> 3050ms */
+@keyframes pl-join-l {
+  0%, 67.5%   { right: calc(50% + var(--pl-gap)); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  76.25%, 100%{ right: calc(50% - 1px); }
+}
+@keyframes pl-join-r {
+  0%, 67.5%   { left: calc(50% + var(--pl-gap)); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  76.25%, 100%{ left: calc(50% - 1px); }
+}
+/* split: 3100 -> 3900ms */
+@keyframes pl-slide-up {
+  0%, 77.5% { transform: translateY(0); animation-timing-function: cubic-bezier(.76,0,.24,1); }
+  97.5%, 100% { transform: translateY(-100%); }
+}
+@keyframes pl-slide-down {
+  0%, 77.5% { transform: translateY(0); animation-timing-function: cubic-bezier(.76,0,.24,1); }
+  97.5%, 100% { transform: translateY(100%); }
+}
+
+/* ---------- reduced motion: no choreography, just a short fade ---------- */
+.pl-reduced .pl-orb-wrap,
+.pl-reduced .pl-ln,
+.pl-reduced .pl-gl { display: none; }
+.pl-reduced .pl-top,
+.pl-reduced .pl-bottom { transform: none; animation: pl-fade-out 300ms both; }
+@keyframes pl-fade-out { to { opacity: 0; } }
