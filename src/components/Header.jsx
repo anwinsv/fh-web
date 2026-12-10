@@ -46,6 +46,8 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
     <header
       id="top"
       className={`select-none ${isScrolled ? 'is-scrolled' : ''} ${
+        isMenuOpen ? 'menu-open' : ''
+      } ${
         ready && isVisible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
       style={{
@@ -59,6 +61,7 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
           className="flat-nav-brand focus:outline-none"
           href="#top"
           aria-label="Flame Head Home"
+          onClick={() => isMenuOpen && setIsMenuOpen(false)}
         >
           <img
             src={mascotSvg}
@@ -83,6 +86,7 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
           <a
             className="flat-nav-cta hidden sm:inline-flex"
             href="#contact"
+            onClick={() => isMenuOpen && setIsMenuOpen(false)}
           >
             Connect
           </a>

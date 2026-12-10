@@ -26,6 +26,23 @@ export default function App() {
     setShowPreloader(false);
   }, []);
 
+  const handleMenuNavigate = useCallback((href) => {
+    setIsMenuOpen(false);
+    requestAnimationFrame(() => {
+      if (lenisRef.current) {
+        lenisRef.current.start();
+        if (href === '#top') {
+          lenisRef.current.scrollTo(0);
+        } else {
+          const el = document.querySelector(href);
+          if (el) lenisRef.current.scrollTo(el);
+        }
+      } else {
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }, []);
+
   // Initialize Lenis smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
@@ -54,9 +71,9 @@ export default function App() {
 
   useEffect(() => {
     if (!lenisRef.current) return;
-    if (showPreloader) lenisRef.current.stop();
+    if (showPreloader || isMenuOpen) lenisRef.current.stop();
     else lenisRef.current.start();
-  }, [showPreloader]);
+  }, [showPreloader, isMenuOpen]);
 
   return (
     <div className="min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]">
@@ -69,7 +86,11 @@ export default function App() {
       <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} ready={heroReady} />
 
       {/* Fullscreen Mobile/Desktop Overlay Menu */}
-      <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <MenuOverlay
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onNavigate={handleMenuNavigate}
+      />
 
       {/* Main Sections */}
       <main id="top">
