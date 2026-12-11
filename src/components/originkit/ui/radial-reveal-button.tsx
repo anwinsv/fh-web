@@ -72,6 +72,9 @@ type Props = {
   hover?: HoverConfig;
   revealed?: boolean;
   link?: string;
+  buttonType?: "button" | "submit" | "reset";
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  renderLabel?: (isHoverFace: boolean) => React.ReactNode;
   transition?: Transition;
   newTab?: boolean;
   style?: React.CSSProperties;
@@ -169,6 +172,9 @@ function __OriginkitBase_RadialRevealButton({
   hover = {},
   revealed = false,
   link = "",
+  buttonType = "button",
+  onClick,
+  renderLabel,
   transition = DEFAULT_TRANSITION,
   newTab = true,
   style,
@@ -341,7 +347,8 @@ function __OriginkitBase_RadialRevealButton({
           target: newTab ? "_blank" : undefined,
           rel: newTab ? "noopener noreferrer" : undefined,
         }
-      : { type: "button" }),
+      : { type: buttonType }),
+    onClick,
   };
 
   // ---- icon -----------------------------------------------------------
@@ -428,7 +435,7 @@ function __OriginkitBase_RadialRevealButton({
             {iconSymbol}
           </span>
         ))}
-      {showText && <span>{label}</span>}
+      {showText && <span>{renderLabel ? renderLabel(isHoverFace) : label}</span>}
     </>
   );
 

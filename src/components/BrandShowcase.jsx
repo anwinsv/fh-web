@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import brandBg from '../assets/images/brand_showcase_bg.jpg';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
 const brands = [
   {
@@ -70,21 +71,44 @@ export default function BrandShowcase() {
             {brands.map((b, i) => {
               const isActive = i === selectedBrand;
               return (
-                <button
+                <RadialRevealButton
                   key={b.num}
-                  type="button"
+                  label={`${b.num} /${b.code}`}
+                  revealed={isActive}
                   onClick={() => setSelectedBrand(i)}
-                  className={`flex items-center gap-2 px-3 py-1.5 border rounded-full transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'border-[#FDA83A] bg-[#2A2522] text-[#FFF4E8] translate-x-1'
-                      : 'border-[#2A2522] text-[#827970] hover:text-[#FFF4E8] hover:border-[#FFF4E8]/40'
-                  }`}
-                >
-                  <span className={isActive ? 'text-[#FDA83A] font-bold' : ''}>
-                    {b.num}
-                  </span>
-                  <span>/{b.code}</span>
-                </button>
+                  padding="6px 12px"
+                  rounded={100}
+                  border={{
+                    borderWidth: 1,
+                    borderStyle: 'solid',
+                    borderColor: isActive ? '#FDA83A' : '#2A2522',
+                  }}
+                  colors={{
+                    fill: 'transparent',
+                    textColor: '#827970',
+                    hoverFill: '#2A2522',
+                    hoverTextColor: '#FFF4E8',
+                  }}
+                  font={{
+                    fontFamily: 'var(--label)',
+                    fontSize: 14,
+                    fontWeight: 400,
+                    lineHeight: 1.4,
+                    textAlign: 'center',
+                  }}
+                  style={{
+                    transition: 'border-color 200ms ease, transform 200ms ease',
+                    transform: isActive ? 'translateX(4px)' : 'none',
+                  }}
+                  renderLabel={(isHoverFace) => (
+                    <span className="inline-flex items-center gap-2">
+                      <span className={isActive || isHoverFace ? 'text-[#FDA83A] font-bold' : ''}>
+                        {b.num}
+                      </span>
+                      <span>/{b.code}</span>
+                    </span>
+                  )}
+                />
               );
             })}
           </div>
@@ -120,17 +144,41 @@ export default function BrandShowcase() {
               <span className="text-[#FFF4E8] font-mono">{cur.category}</span>
             </div>
 
-            {/* Explore Button with kinetic fill hover effect */}
-            <a
-              href="#contact"
-              className="group relative inline-flex items-center gap-3 px-8 h-14 border border-[#E5372A] text-[#FFF4E8] font-mono text-sm tracking-wider uppercase overflow-hidden cursor-pointer transition-colors duration-300 rounded-full"
-            >
-              <span className="absolute inset-0 bg-[#E5372A] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0" />
-              <span className="relative z-10 font-medium">Explore Project</span>
-              <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">
-                ↗
-              </span>
-            </a>
+            {/* Explore Button with Radial Reveal hover effect */}
+            <RadialRevealButton
+              label="Explore Project"
+              link="#contact"
+              newTab={false}
+              addIcon
+              icon={{
+                type: 'symbol',
+                symbol: '↗',
+                side: 'right',
+                size: 16,
+                color: '#FFF4E8',
+                hoverColor: '#FFF4E8',
+              }}
+              gap={12}
+              padding="19px 32px"
+              rounded={100}
+              border={{ borderWidth: 1, borderStyle: 'solid', borderColor: '#E5372A' }}
+              colors={{
+                fill: 'transparent',
+                textColor: '#FFF4E8',
+                hoverFill: '#E5372A',
+                hoverTextColor: '#FFF4E8',
+              }}
+              font={{
+                fontFamily: 'var(--label)',
+                fontSize: 14,
+                fontWeight: 500,
+                letterSpacing: '0.05em',
+                lineHeight: 1,
+                textTransform: 'uppercase',
+                textAlign: 'center',
+              }}
+              style={{ minHeight: 56 }}
+            />
           </div>
         </div>
 

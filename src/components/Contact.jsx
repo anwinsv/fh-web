@@ -215,9 +215,32 @@ export default function Contact() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full p-3 bg-[#141414] border border-[#2A2522] text-[#FFF4E8] focus:border-[#FDA83A] outline-none resize-none"
                     />
-                    <button type="submit" className="btn btn-p h-11 text-xs">
-                      Send Inquiry →
-                    </button>
+                    <RadialRevealButton
+                      label="Send Inquiry →"
+                      buttonType="submit"
+                      padding="14px 20px"
+                      rounded={100}
+                      border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}
+                      colors={{
+                        fill: '#E5372A',
+                        textColor: '#FFF4E8',
+                        hoverFill: '#FDA83A',
+                        hoverTextColor: '#141414',
+                      }}
+                      font={{
+                        fontFamily: 'var(--label)',
+                        fontSize: 12,
+                        fontWeight: 500,
+                        letterSpacing: '0em',
+                        lineHeight: 1,
+                        textAlign: 'center',
+                      }}
+                      style={{
+                        width: '100%',
+                        minHeight: 44,
+                        boxShadow: '0 0 24px rgba(229, 55, 42, 0.4)',
+                      }}
+                    />
                   </form>
                 )}
               </div>

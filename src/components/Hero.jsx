@@ -4,6 +4,7 @@ import Aurora from './Aurora';
 import GradientText from './GradientText';
 import BlurText from './BlurText';
 import Meteor from './Meteor';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
 export default function Hero({ ready = true }) {
   const meteorAnchorRef = useRef(null);
@@ -161,34 +162,83 @@ export default function Hero({ ready = true }) {
                 }
                 transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
-                <a className="btn btn-p" href="#showcase">
-                  <BlurText
-                    text="View our works"
-                    effect="blur"
-                    direction="bottom"
-                    distance={40}
-                    blur={10}
-                    trigger={ready ? 'load' : 'manual'}
-                    delay={25}
-                    initialDelay={340}
-                    stepDuration={0.25}
-                    as="span"
-                  />
-                </a>
-                <a className="btn btn-o" href="#contact">
-                  <BlurText
-                    text="Kickstart your idea"
-                    effect="blur"
-                    direction="bottom"
-                    distance={40}
-                    blur={10}
-                    trigger={ready ? 'load' : 'manual'}
-                    delay={25}
-                    initialDelay={400}
-                    stepDuration={0.25}
-                    as="span"
-                  />
-                </a>
+                <RadialRevealButton
+                  label="View our works"
+                  link="#showcase"
+                  newTab={false}
+                  padding="18px 24px"
+                  rounded={100}
+                  border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}
+                  colors={{
+                    fill: '#E5372A',
+                    textColor: '#FFF4E8',
+                    hoverFill: '#FDA83A',
+                    hoverTextColor: '#141414',
+                  }}
+                  font={{
+                    fontFamily: 'var(--label)',
+                    fontSize: 15,
+                    fontWeight: 500,
+                    letterSpacing: '0em',
+                    lineHeight: 1,
+                    textAlign: 'center',
+                  }}
+                  style={{
+                    minHeight: 52,
+                    boxShadow: '0 0 24px rgba(229, 55, 42, 0.4)',
+                  }}
+                  renderLabel={() => (
+                    <BlurText
+                      text="View our works"
+                      effect="blur"
+                      direction="bottom"
+                      distance={40}
+                      blur={10}
+                      trigger={ready ? 'load' : 'manual'}
+                      delay={25}
+                      initialDelay={340}
+                      stepDuration={0.25}
+                      as="span"
+                    />
+                  )}
+                />
+                <RadialRevealButton
+                  label="Kickstart your idea"
+                  link="#contact"
+                  newTab={false}
+                  padding="17px 24px"
+                  rounded={100}
+                  border={{ borderWidth: 1, borderStyle: 'solid', borderColor: 'rgba(255, 244, 232, 0.8)' }}
+                  colors={{
+                    fill: 'transparent',
+                    textColor: '#FFF4E8',
+                    hoverFill: '#FFF4E8',
+                    hoverTextColor: '#141414',
+                  }}
+                  font={{
+                    fontFamily: 'var(--label)',
+                    fontSize: 15,
+                    fontWeight: 500,
+                    letterSpacing: '0em',
+                    lineHeight: 1,
+                    textAlign: 'center',
+                  }}
+                  style={{ minHeight: 51 }}
+                  renderLabel={() => (
+                    <BlurText
+                      text="Kickstart your idea"
+                      effect="blur"
+                      direction="bottom"
+                      distance={40}
+                      blur={10}
+                      trigger={ready ? 'load' : 'manual'}
+                      delay={25}
+                      initialDelay={400}
+                      stepDuration={0.25}
+                      as="span"
+                    />
+                  )}
+                />
               </motion.div>
             </div>
           </div>
