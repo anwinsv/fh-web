@@ -3,7 +3,13 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollFloat from './ScrollFloat';
 import TiltedCard, { TiltedCardLayer } from './TiltedCard';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 import introSparkImg from '../assets/images/intro_spark.jpg';
+
+const INTRO_BUTTONS = [
+  { label: 'About Flame Head', href: '#about' },
+  { label: 'Services', href: '#services' },
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -248,38 +254,33 @@ export default function Introduction() {
 
           {/* Action Buttons on Right (50%), aligned directly under the right text column */}
           <div className="row flex flex-wrap gap-4 items-center">
-            <div className="bot-item inline-block">
-              <a
-                href="#about"
-                className="btn btn-o"
-                style={{
-                  color: 'var(--canvas)',
-                  borderColor: 'var(--canvas)',
-                  fontFamily: 'var(--label)',
-                  height: '48px',
-                  padding: '0 24px',
-                  fontSize: '14.5px',
-                }}
-              >
-                About Flame Head
-              </a>
-            </div>
-            <div className="bot-item inline-block">
-              <a
-                href="#services"
-                className="btn btn-o"
-                style={{
-                  color: 'var(--canvas)',
-                  borderColor: 'var(--canvas)',
-                  fontFamily: 'var(--label)',
-                  height: '48px',
-                  padding: '0 24px',
-                  fontSize: '14.5px',
-                }}
-              >
-                Services
-              </a>
-            </div>
+            {INTRO_BUTTONS.map((btn) => (
+              <div key={btn.label} className="bot-item inline-block">
+                <RadialRevealButton
+                  label={btn.label}
+                  link={btn.href}
+                  newTab={false}
+                  padding="15px 24px"
+                  rounded={100}
+                  border={{ borderWidth: 1, borderStyle: 'solid', borderColor: '#141414' }}
+                  colors={{
+                    fill: 'transparent',
+                    textColor: '#141414',
+                    hoverFill: '#141414',
+                    hoverTextColor: '#FFF4E8',
+                  }}
+                  font={{
+                    fontFamily: 'var(--label)',
+                    fontSize: 14.5,
+                    fontWeight: 500,
+                    letterSpacing: '0em',
+                    lineHeight: 1,
+                    textAlign: 'center',
+                  }}
+                  style={{ minHeight: 48 }}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

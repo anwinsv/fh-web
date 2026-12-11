@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useKochiClock } from '../hooks/useKochiClock';
 import mascotSvg from '../assets/images/fh_mascot.svg';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
 export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
   const kochiTime = useKochiClock();
@@ -83,13 +84,37 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
           </div>
 
           {/* Connect CTA Button */}
-          <a
-            className="flat-nav-cta hidden sm:inline-flex"
-            href="#contact"
+          <div
+            className="hidden sm:inline-flex items-center shrink-0"
             onClick={() => isMenuOpen && setIsMenuOpen(false)}
           >
-            Connect
-          </a>
+            <RadialRevealButton
+              label="Connect"
+              link="#contact"
+              newTab={false}
+              padding="11px 18px"
+              rounded={100}
+              border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}
+              colors={{
+                fill: '#cf2c1c',
+                textColor: '#FFF4E8',
+                hoverFill: '#FDA83A',
+                hoverTextColor: '#141414',
+              }}
+              font={{
+                fontFamily: 'var(--label)',
+                fontSize: 13,
+                fontWeight: 500,
+                letterSpacing: '0.02em',
+                lineHeight: 1,
+                textAlign: 'center',
+              }}
+              style={{
+                minHeight: 36,
+                boxShadow: '0 6px 20px rgba(238, 58, 42, 0.3)',
+              }}
+            />
+          </div>
 
           {/* Hamburger Button */}
           <button

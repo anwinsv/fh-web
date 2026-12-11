@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Pause, Play } from 'lucide-react';
-import { motion, MotionConfig } from 'motion/react';
+import { MotionConfig } from 'motion/react';
 import RotatingText from './RotatingText';
 import Particles from './Particles';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
 const services = [
   {
@@ -191,27 +192,41 @@ export default function Services() {
             {services.map((s, idx) => {
               const isActive = idx === activeIndex;
               return (
-                <button
+                <div
                   key={s.num}
-                  type="button"
+                  className="inline-block"
                   onClick={() => rotatingTextRef.current?.jumpTo(idx)}
-                  className={`relative overflow-hidden px-4 py-2 border rounded-full font-mono text-sm tracking-wider uppercase transition-colors duration-500 ease-in-out cursor-pointer ${
-                    isActive
-                      ? 'border-[#E5372A] text-[#FFF4E8]'
-                      : 'border-[#c9bfb4] bg-transparent text-[#7A7067] hover:border-[#141414]'
-                  }`}
                 >
-                  <motion.span
-                    aria-hidden="true"
-                    initial={false}
-                    animate={{ opacity: isActive ? 1 : 0 }}
-                    transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-                    className="absolute inset-0 bg-[#141414] rounded-full pointer-events-none"
+                  <RadialRevealButton
+                    label={`${s.num} ${s.titleMain} ${s.titleAccent}`}
+                    revealed={isActive}
+                    padding="8px 16px"
+                    rounded={100}
+                    border={{
+                      borderWidth: 1,
+                      borderStyle: 'solid',
+                      borderColor: isActive ? '#E5372A' : '#c9bfb4',
+                    }}
+                    colors={{
+                      fill: 'transparent',
+                      textColor: '#7A7067',
+                      hoverFill: '#141414',
+                      hoverTextColor: '#FFF4E8',
+                    }}
+                    font={{
+                      fontFamily: 'var(--label)',
+                      fontSize: 14,
+                      fontWeight: 400,
+                      letterSpacing: '0.05em',
+                      lineHeight: 1.4,
+                      textTransform: 'uppercase',
+                      textAlign: 'center',
+                    }}
+                    style={{
+                      transition: 'border-color 350ms ease',
+                    }}
                   />
-                  <span className="relative z-10">
-                    <span>{s.num}</span> {s.titleMain} {s.titleAccent}
-                  </span>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -222,13 +237,29 @@ export default function Services() {
           <p className="font-mono text-sm text-[#7A7067] max-w-lg">
             Four services, one spark. Each stays for a moment before the next takes over.
           </p>
-          <a
-            href="#showcase"
-            className="btn btn-o"
-            style={{ color: 'var(--canvas)', borderColor: 'var(--canvas)' }}
-          >
-            View all our works →
-          </a>
+          <RadialRevealButton
+            label="View all our works →"
+            link="#showcase"
+            newTab={false}
+            padding="16px 24px"
+            rounded={100}
+            border={{ borderWidth: 1, borderStyle: 'solid', borderColor: '#141414' }}
+            colors={{
+              fill: 'transparent',
+              textColor: '#141414',
+              hoverFill: '#141414',
+              hoverTextColor: '#FFF4E8',
+            }}
+            font={{
+              fontFamily: 'var(--label)',
+              fontSize: 15,
+              fontWeight: 500,
+              letterSpacing: '0em',
+              lineHeight: 1,
+              textAlign: 'center',
+            }}
+            style={{ minHeight: 51 }}
+          />
         </div>
         </div>
       </div>

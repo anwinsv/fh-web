@@ -6,6 +6,7 @@ import behanceIcon from '../../assets/behance.svg';
 import mascotSvg from '../assets/images/fh_mascot.svg';
 import LightRays from './LightRays';
 import CurvedLoop from './CurvedLoop';
+import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -143,13 +144,32 @@ export default function Contact() {
           <div className="r order-2 lg:order-none lg:col-start-2 lg:row-start-2 flex flex-col items-start lg:items-end text-left lg:text-right justify-start gap-5 lg:gap-6">
             {/* Start a project triggers inline inquiry form */}
             {!isFormOpen ? (
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(true)}
-                className="btn btn-p"
-              >
-                Start a project
-              </button>
+              <div className="inline-block" onClick={() => setIsFormOpen(true)}>
+                <RadialRevealButton
+                  label="Start a project"
+                  padding="18px 24px"
+                  rounded={100}
+                  border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}
+                  colors={{
+                    fill: '#E5372A',
+                    textColor: '#FFF4E8',
+                    hoverFill: '#FDA83A',
+                    hoverTextColor: '#141414',
+                  }}
+                  font={{
+                    fontFamily: 'var(--label)',
+                    fontSize: 15,
+                    fontWeight: 500,
+                    letterSpacing: '0em',
+                    lineHeight: 1,
+                    textAlign: 'center',
+                  }}
+                  style={{
+                    minHeight: 52,
+                    boxShadow: '0 0 24px rgba(229, 55, 42, 0.4)',
+                  }}
+                />
+              </div>
             ) : (
               <div className="w-full max-w-md bg-[#1C1B1B] border border-[#2A2522] p-6 text-left">
                 {submitted ? (
