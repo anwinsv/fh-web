@@ -242,6 +242,7 @@
   justify-content: flex-end;
   gap: 12px;
   flex-shrink: 0;
+  margin-right: clamp(100px, 12.5vw, 230px);
   pointer-events: auto;
 }
 

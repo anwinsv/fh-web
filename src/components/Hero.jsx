@@ -407,7 +407,10 @@ export default function Hero({ ready = true, onClockToneChange }) {
     return () => mm.revert();
   }, [isDesktop, onClockToneChange]);
 
-  const videoSrc = `${import.meta.env.BASE_URL}hero-bg.mp4`;
+  const base = import.meta.env.BASE_URL;
+  const webmSrc = `${base}hero-bg.webm`;
+  const mp4Src = `${base}hero-bg.mp4`;
+  const posterSrc = `${base}hero-poster.jpg`;
 
   return (
     <section ref={stageRef} className="hero hero-stage" style={{ backgroundColor: '#141414' }}>
@@ -416,14 +419,17 @@ export default function Hero({ ready = true, onClockToneChange }) {
           {/* Base looping fire video + unmasked fire-zone headline clone */}
           <video
             className="hero-bg-video"
-            src={videoSrc}
+            poster={posterSrc}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             aria-hidden="true"
-          />
+          >
+            <source src={webmSrc} type="video/webm" />
+            <source src={mp4Src} type="video/mp4" />
+          </video>
           <div className="hero-video-scrim" aria-hidden="true" />
           <div className="hero-layer hero-layer--fire" aria-hidden="true">
             <HeadlineClone
@@ -530,14 +536,17 @@ export default function Hero({ ready = true, onClockToneChange }) {
           <div className="hero-mobile-media">
             <video
               className="hero-mobile-video"
-              src={videoSrc}
+              poster={posterSrc}
               autoPlay
               loop
               muted
               playsInline
               preload="auto"
               aria-hidden="true"
-            />
+            >
+              <source src={webmSrc} type="video/webm" />
+              <source src={mp4Src} type="video/mp4" />
+            </video>
           </div>
 
           <div className="hero-mobile-bottom">
