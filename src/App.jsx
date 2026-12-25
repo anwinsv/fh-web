@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
+import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import { ActivePreloader, ACTIVE_PRELOADER } from './preloaders';
 import Header from './components/Header';
 import MenuOverlay from './components/MenuOverlay';
@@ -16,6 +19,7 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showPreloader, setShowPreloader] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
+  const [heroClockDark, setHeroClockDark] = useState(true);
   const lenisRef = useRef(null);
 
   const handleHeroStart = useCallback(() => {
@@ -55,15 +59,14 @@ export default function App() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    let animationFrameId;
-    function raf(time) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-    animationFrameId = requestAnimationFrame(raf);
+    const onTick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -91,6 +94,7 @@ export default function App() {
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
         ready={heroReady}
+        darkClock={heroClockDark}
         revealMode={
           ACTIVE_PRELOADER === 'load'
             ? 'split-handoff'
@@ -109,7 +113,7 @@ export default function App() {
 
       {/* Main Sections */}
       <main id="top">
-        <Hero ready={heroReady} />
+        <Hero ready={heroReady} onClockToneChange={setHeroClockDark} />
         <Introduction />
         <Process />
         <ShowcaseTransition />

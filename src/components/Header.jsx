@@ -3,7 +3,13 @@ import { useKochiClock } from '../hooks/useKochiClock';
 import mascotSvg from '../assets/images/fh_mascot.svg';
 import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
-export default function Header({ isMenuOpen, setIsMenuOpen, ready = true, revealMode = 'drop' }) {
+export default function Header({
+  isMenuOpen,
+  setIsMenuOpen,
+  ready = true,
+  revealMode = 'drop',
+  darkClock = false,
+}) {
   const kochiTime = useKochiClock();
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -52,7 +58,9 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true, reveal
       id="top"
       className={`select-none ${isScrolled ? 'is-scrolled' : ''} ${
         isMenuOpen ? 'menu-open' : ''
-      } ${isFadeMode ? 'is-fade-mode' : ''} ${
+      } ${darkClock && !isScrolled && !isMenuOpen ? 'is-clock-dark' : ''} ${
+        isFadeMode ? 'is-fade-mode' : ''
+      } ${
         isSplitHandoff ? 'is-split-handoff' : ''
       } ${ready ? 'is-ready' : ''} ${
         ready && isVisible ? 'pointer-events-auto' : 'pointer-events-none'
@@ -90,10 +98,10 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true, reveal
 
         {/* Right Controls: Clock, CTA button, Burger menu */}
         <div className="flat-nav-right">
-          {/* Kochi Clock */}
+          {/* IST Clock */}
           <div className="flat-nav-clock">
             {kochiTime}
-            <span className="flat-nav-clock-city">Kochi</span>
+            <span className="flat-nav-clock-city">IST</span>
           </div>
 
           {/* Connect CTA Button */}

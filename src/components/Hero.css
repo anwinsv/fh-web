@@ -1,0 +1,424 @@
+/* Layered diagonal stripe Hero stage for Flame Head
+ * Resting state matches Image 1 (left fire video, #141414 slab, #E5372A / #FDA83A / #F36F21 stripes).
+ * Scroll pulls the #141414 slab full-screen into Image 2 with the triple stripe ribbon in bottom-right.
+ */
+
+.hero.hero-stage {
+  --open: 0;
+  --open-amber: 0;
+  --open-orange: 0;
+  --reveal: 0;
+  --intro: 1;
+  --mouse-x: 0;
+  --mouse-y: 0;
+  --p-amp: calc(1 - var(--open) * 0.7);
+  --intro-bias: calc((1 - var(--intro)) * 5%);
+
+  /* Shared ~33deg bottom-left -> top-right parallel slope (top X = bottom X + 32.7%) */
+  /* Charcoal (#141414) slab left & right edges */
+  --bl-bot: calc(12.6% + var(--intro-bias) + var(--mouse-x) * 2.2% * var(--p-amp) + var(--mouse-y) * 0.45% * var(--p-amp) - var(--open) * 47.6%);
+  --bl-top: calc(45.3% + var(--intro-bias) + var(--mouse-x) * 2.2% * var(--p-amp) - var(--mouse-y) * 0.45% * var(--p-amp) - var(--open) * 47.6%);
+  --br-bot: calc(48.8% + var(--intro-bias) + var(--mouse-x) * 2.2% * var(--p-amp) + var(--mouse-y) * 0.45% * var(--p-amp) + var(--open) * 35.8%);
+  --br-top: calc(81.5% + var(--intro-bias) + var(--mouse-x) * 2.2% * var(--p-amp) - var(--mouse-y) * 0.45% * var(--p-amp) + var(--open) * 35.8%);
+
+  /* Red (#E5372A) left edge stays tucked 6% behind Charcoal so zero seam gap can ever appear */
+  --r-bot: calc(var(--br-bot) - 6%);
+  --r-top: calc(var(--br-top) - 6%);
+
+  /* Amber (#FDA83A) left edge — staggered slightly behind Charcoal during scroll */
+  --a-bot: calc(51.6% + var(--intro-bias) + var(--mouse-x) * 1.4% * var(--p-amp) + var(--open-amber) * 35.8%);
+  --a-top: calc(84.3% + var(--intro-bias) + var(--mouse-x) * 1.4% * var(--p-amp) + var(--open-amber) * 35.8%);
+
+  /* Orange (#F36F21) left edge — staggered slightly behind Amber during scroll */
+  --o-bot: calc(55.2% + var(--intro-bias) + var(--mouse-x) * 0.6% * var(--p-amp) + var(--open-orange) * 36.0%);
+  --o-top: calc(87.9% + var(--intro-bias) + var(--mouse-x) * 0.6% * var(--p-amp) + var(--open-orange) * 36.0%);
+
+  /* Headline settles cleanly inside full #141414 panel in Image 2 */
+  --headline-y: calc(var(--open) * -6vh + (1 - var(--intro)) * 28px);
+  --headline-scale: calc(1 - var(--open) * 0.06);
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--canvas);
+  display: block;
+}
+
+/* Base looping fire video — shifted left so flame core sits inside the exposed wedge */
+.hero-stage .hero-bg-video {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -34%;
+  right: auto;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.94;
+  transform: translate3d(
+      calc(var(--mouse-x) * -10px * var(--p-amp)),
+      calc(var(--mouse-y) * -6px * var(--p-amp)),
+      0
+    )
+    scale(1.05);
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-video-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 20, 20, 0.36) 0%, rgba(20, 20, 20, 0.08) 32%, rgba(20, 20, 20, 0.42) 100%);
+}
+
+/* Stacked overlapping diagonal planes (gap-proof at any scroll/parallax/DPI frame) */
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-layer--fire {
+  z-index: 0;
+}
+
+.hero-layer--red {
+  z-index: 1;
+  background-color: #E5372A;
+  clip-path: polygon(var(--r-top) 0, 100% 0, 100% 100%, var(--r-bot) 100%);
+  will-change: clip-path;
+}
+
+.hero-layer--amber {
+  z-index: 2;
+  background-color: #FDA83A;
+  clip-path: polygon(var(--a-top) 0, 100% 0, 100% 100%, var(--a-bot) 100%);
+  will-change: clip-path;
+}
+
+.hero-layer--orange {
+  z-index: 3;
+  background-color: #F36F21;
+  clip-path: polygon(var(--o-top) 0, 100% 0, 100% 100%, var(--o-bot) 100%);
+  will-change: clip-path;
+}
+
+.hero-layer--black {
+  z-index: 4;
+  background-color: #141414;
+  clip-path: polygon(var(--bl-top) 0, var(--br-top) 0, var(--br-bot) 100%, var(--bl-bot) 100%);
+  will-change: clip-path;
+}
+
+/* Dot matrix pattern matching .proc — sits above Aurora (z-0) and below headline (z-2) */
+.hero-layer--black::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 244, 232, 0.12) 1px, rgba(20, 20, 20, 0) 1.5px) 0 0 / 28px 28px;
+}
+
+/* WebGL Aurora constrained inside #141414 — mounts fresh with native intro on 2nd hero */
+.hero-stage .hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.hero-stage .hero-aurora.is-active {
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+
+.hero-vector-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Identical absolute headline slot across all 5 planes for razor-sharp 0px seam alignment */
+.hero-headline-slot {
+  position: absolute;
+  inset: 66px var(--px) 96px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage .hero-title {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: clamp(34px, 6.75vw, 114px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-align: center;
+  transform: translate3d(0, var(--headline-y), 0) scale(var(--headline-scale));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-stage .hero-title span {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero-title--fire {
+  text-shadow: 0 8px 32px rgba(20, 20, 20, 0.55);
+}
+
+/* Foreground UI inside Image 2 (#141414 panel): Lead + CTAs reveal as black slab fills screen */
+.hero-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-ui-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 66px var(--px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-footer-group {
+  transform: translate3d(0, calc((1 - var(--reveal)) * 24px), 0);
+  opacity: var(--reveal);
+  will-change: transform, opacity;
+}
+
+.hero-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+}
+
+.hero-stage .hero-lead {
+  margin: 0;
+  max-width: 520px;
+  font: 400 clamp(15px, 1.25vw, 19px)/1.45 var(--text);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-align: left;
+}
+
+.hero-stage .hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.hero-stage .hero-cta-group[data-hidden='true'] {
+  pointer-events: none;
+}
+
+/* Bottom rail line and 00 <first_look> reveal together with lead + CTAs inside Image 2 */
+.hero.hero-stage .lab {
+  position: relative;
+  border-top: 1px solid rgba(255, 244, 232, 0.24);
+  padding: 14px 0 0;
+  margin-top: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.hero-lab-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+ * Mobile & Tablet (<1024px): diagonal dark sandwich with triple-stripe ribbon
+ * -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .hero.hero-stage {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-mobile {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #141414;
+  }
+
+  .hero-mobile-top-wrap {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -44px;
+  }
+
+  .hero-mobile-stripe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-mobile-stripe--orange {
+    background-color: #F36F21;
+    clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
+    transform: translateY(16px);
+  }
+
+  .hero-mobile-stripe--amber {
+    background-color: #FDA83A;
+    clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
+    transform: translateY(10px);
+  }
+
+  .hero-mobile-stripe--red {
+    background-color: #E5372A;
+    clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
+    transform: translateY(5px);
+  }
+
+  .hero-mobile-top {
+    position: relative;
+    background: radial-gradient(circle, rgba(255, 244, 232, 0.12) 1px, rgba(20, 20, 20, 0) 1.5px) 0 0 / 28px 28px, #141414;
+    padding: 88px var(--px) 48px;
+    clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
+    overflow: hidden;
+  }
+
+  .hero.hero-stage .hero-mobile-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 700;
+    font-size: clamp(28px, 7.4vw, 52px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    text-align: left;
+    color: #FFF4E8;
+  }
+
+  .hero.hero-stage .hero-mobile-title span {
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .hero.hero-stage .hero-mobile-title span:last-child {
+    color: #E5372A;
+  }
+
+  .hero-mobile-media {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 38vh;
+    background-color: #141414;
+    overflow: hidden;
+  }
+
+  .hero-mobile-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.92;
+  }
+
+  .hero-mobile-bottom {
+    position: relative;
+    z-index: 2;
+    background: radial-gradient(circle, rgba(255, 244, 232, 0.12) 1px, rgba(20, 20, 20, 0) 1.5px) 0 0 / 28px 28px, #141414;
+    padding: 46px var(--px) 22px;
+    margin-top: -32px;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-mobile-lead,
+  .hero-mobile-ctas,
+  .hero-mobile-bottom .lab {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-mobile-lead {
+    margin: 0;
+    font: 400 clamp(15px, 3.8vw, 18px)/1.45 var(--text);
+    color: var(--ink);
+    max-width: 520px;
+  }
+
+  .hero-mobile-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-mobile-bottom .lab {
+    border-top: 1px solid rgba(255, 244, 232, 0.22);
+    padding: 14px 0 0;
+  }
+}
+
+/* Full reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .hero-title,
+  .hero-stage .hero-bg-video,
+  .hero-stage .hero-footer-group,
+  .hero-layer--red,
+  .hero-layer--amber,
+  .hero-layer--orange,
+  .hero-layer--black {
+    will-change: auto !important;
+  }
+
+  .hero-stage .hero-aurora {
+    transition: none !important;
+  }
+}

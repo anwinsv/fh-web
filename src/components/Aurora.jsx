@@ -233,6 +233,7 @@ const Aurora = ({
   direction = 'top',
   mouseInteraction = true,
   intro = true,
+  introDuration = INTRO_SECONDS,
   opacity = 1,
   lightMode = false,
   paused = false,
@@ -258,6 +259,7 @@ const Aurora = ({
     flip: direction === 'bottom' ? 1 : 0,
     mouseInteraction,
     intro,
+    introDuration: Math.max(0.1, introDuration),
     opacity: clamp(opacity, 0, 1),
     lightMode,
     paused,
@@ -387,7 +389,7 @@ const Aurora = ({
       }
       state.reach += ((engaged ? 1 : 0) - state.reach) * (1 - Math.exp(-dt / (engaged ? 0.9 : 1.4)));
       if (!s.intro || reduce) state.reveal = 1;
-      else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
+      else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / s.introDuration);
       render();
       raf = requestAnimationFrame(frame);
     };

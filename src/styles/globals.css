@@ -45,7 +45,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #141414 !important;
 }
 
@@ -325,13 +324,22 @@ header#top.is-split-handoff.is-ready .flat-nav-right {
   font-size: 13.5px;
   line-height: 1.2;
   color: #c9c0b6;
-  text-align: right;
+  text-align: center;
   display: block;
+  transition: color 260ms ease;
 }
 .flat-nav-clock-city {
   display: block;
   font-size: 10.5px;
-  color: #8f867d;
+  color: #e8dfd4;
+  transition: color 260ms ease;
+}
+header#top.is-clock-dark .flat-nav-clock {
+  color: #141414;
+  font-weight: 600;
+}
+header#top.is-clock-dark .flat-nav-clock-city {
+  color: rgba(20, 20, 20, 0.85);
 }
 
 .flat-nav-cta {
@@ -578,6 +586,14 @@ header#top.is-split-handoff.is-ready .flat-nav-right {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .intro {
+    margin-top: -100vh;
+  }
 }
 
 .intro .wrap {
