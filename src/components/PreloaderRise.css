@@ -1,0 +1,133 @@
+/* Preloader D ("Rise") — inspired by afternow vertical bar launch */
+
+.pl-rise-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: #141414;
+  pointer-events: auto;
+  animation: pl-rise-bg-fade 650ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms both;
+}
+
+.pl-rise-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 66px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, calc(50vh - 33px), 0);
+  animation: pl-rise-travel 760ms cubic-bezier(0.76, 0, 0.24, 1) 420ms both;
+}
+
+.pl-rise-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  animation:
+    pl-rise-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both,
+    pl-rise-handoff 120ms linear 1250ms forwards;
+}
+
+.pl-rise-wordmark {
+  font-family: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation:
+    pl-rise-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both,
+    pl-rise-out 300ms ease-out 1000ms forwards;
+}
+
+@media (max-width: 820px) {
+  .pl-rise-bar {
+    height: 60px;
+    padding: 0 18px;
+    transform: translate3d(0, calc(50vh - 30px), 0);
+    animation: pl-rise-travel-mobile 760ms cubic-bezier(0.76, 0, 0.24, 1) 420ms both;
+  }
+
+  .pl-rise-logo {
+    height: 38px;
+  }
+
+  .pl-rise-wordmark {
+    font-size: 15px;
+  }
+}
+
+@keyframes pl-rise-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pl-rise-travel {
+  from {
+    transform: translate3d(0, calc(50vh - 33px), 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pl-rise-travel-mobile {
+  from {
+    transform: translate3d(0, calc(50vh - 30px), 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pl-rise-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes pl-rise-handoff {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pl-rise-bg-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: skip vertical travel, use quick 300ms fade */
+.pl-rise-reduced .pl-rise-bg {
+  animation: pl-rise-bg-fade 300ms ease 0ms both;
+}
+
+.pl-rise-reduced .pl-rise-bar {
+  display: none;
+}

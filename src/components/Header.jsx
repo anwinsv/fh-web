@@ -3,7 +3,7 @@ import { useKochiClock } from '../hooks/useKochiClock';
 import mascotSvg from '../assets/images/fh_mascot.svg';
 import RadialRevealButton from './originkit/ui/radial-reveal-button';
 
-export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
+export default function Header({ isMenuOpen, setIsMenuOpen, ready = true, revealMode = 'drop' }) {
   const kochiTime = useKochiClock();
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,18 +43,31 @@ export default function Header({ isMenuOpen, setIsMenuOpen, ready = true }) {
     };
   }, [isMenuOpen]);
 
+  const isFadeMode = revealMode === 'fade';
+  const isSplitHandoff = revealMode === 'split-handoff';
+  const isStaticHeader = isFadeMode || isSplitHandoff;
+
   return (
     <header
       id="top"
       className={`select-none ${isScrolled ? 'is-scrolled' : ''} ${
         isMenuOpen ? 'menu-open' : ''
-      } ${
+      } ${isFadeMode ? 'is-fade-mode' : ''} ${
+        isSplitHandoff ? 'is-split-handoff' : ''
+      } ${ready ? 'is-ready' : ''} ${
         ready && isVisible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
-      style={{
-        transform: ready && isVisible ? 'translateY(0)' : 'translateY(-74px)',
-        opacity: ready && isVisible ? 1 : 0,
-      }}
+      style={
+        isStaticHeader
+          ? {
+              transform: isVisible ? 'translateY(0)' : 'translateY(-74px)',
+              opacity: isVisible ? 1 : 0,
+            }
+          : {
+              transform: ready && isVisible ? 'translateY(0)' : 'translateY(-74px)',
+              opacity: ready && isVisible ? 1 : 0,
+            }
+      }
     >
       <div className="flat-nav-inner">
         {/* Logo Group (Mascot Icon + Brand Text) */}

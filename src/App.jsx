@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ActivePreloader } from './preloaders';
+import { ActivePreloader, ACTIVE_PRELOADER } from './preloaders';
 import Header from './components/Header';
 import MenuOverlay from './components/MenuOverlay';
 import Hero from './components/Hero';
@@ -76,14 +76,29 @@ export default function App() {
   }, [showPreloader, isMenuOpen]);
 
   return (
-    <div className="min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]">
+    <div
+      className={`min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]${
+        showPreloader && ACTIVE_PRELOADER === 'load' ? ' pl-load-running' : ''
+      }`}
+    >
       {/* Initial Preloader Screen */}
       {showPreloader && (
         <ActivePreloader onHeroStart={handleHeroStart} onComplete={handlePreloaderDone} />
       )}
 
       {/* Navigation Header */}
-      <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} ready={heroReady} />
+      <Header
+        isMenuOpen={isMenuOpen}
+        setIsMenuOpen={setIsMenuOpen}
+        ready={heroReady}
+        revealMode={
+          ACTIVE_PRELOADER === 'load'
+            ? 'split-handoff'
+            : ACTIVE_PRELOADER === 'rise'
+            ? 'fade'
+            : 'drop'
+        }
+      />
 
       {/* Fullscreen Mobile/Desktop Overlay Menu */}
       <MenuOverlay
