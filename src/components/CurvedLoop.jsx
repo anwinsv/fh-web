@@ -83,6 +83,7 @@ const CurvedLoop = ({
   fontWeight = 700,
   letterSpacing = 0,
   outline = false,
+  colors,
   separator = '',
   separatorColor,
   separatorSrc,
@@ -108,6 +109,7 @@ const CurvedLoop = ({
   const [dragging, setDragging] = useState(false);
 
   const spacingRef = useRef(0);
+  const wrapPeriodRef = useRef(0);
   const slotOffsetRef = useRef(0);
   const offsetRef = useRef(0);
   const velocityRef = useRef(0);
@@ -129,9 +131,19 @@ const CurvedLoop = ({
   });
 
   const ring = shape === 'circle';
+  const palette = useMemo(
+    () => (Array.isArray(colors) && colors.length > 0 ? colors.filter(Boolean) : []),
+    [colors]
+  );
+  const hasColors = !ring && palette.length > 0;
+  const wrapFactor = hasColors ? palette.length : 1;
   const geometry = getGeometry(shape, curveAmount, fontSize, spacing);
   const ready = spacing > 0;
-  const copies = ready ? (ring ? geometry.repeats + 1 : Math.ceil((pathLength || 1800) / spacing) + 2) : 1;
+  const copies = ready
+    ? ring
+      ? geometry.repeats + 1
+      : Math.ceil((pathLength || 1800) / spacing) + wrapFactor + 2
+    : 1;
   const mask = edgeMask(edgeFade, geometry.span);
   const logoH = fontSize * 0.78;
   const logoW = logoH * (1480 / 1798);
@@ -146,6 +158,18 @@ const CurvedLoop = ({
         {`${body}\u00A0`}
         <tspan {...markProps}>{mark}</tspan>
         {'\u00A0'}
+      </Fragment>
+    ));
+  const repeatColored = () =>
+    Array.from({ length: copies }, (_, i) => (
+      <Fragment key={i}>
+        <tspan fill={palette[i % palette.length]}>{`${body}\u00A0`}</tspan>
+        {mark ? (
+          <>
+            <tspan fill={accent ? separatorColor : undefined}>{mark}</tspan>
+            {'\u00A0'}
+          </>
+        ) : null}
       </Fragment>
     ));
 
@@ -213,9 +237,10 @@ const CurvedLoop = ({
   useIsomorphicLayoutEffect(() => {
     if (!ready) return;
     spacingRef.current = spacing;
+    wrapPeriodRef.current = spacing * wrapFactor;
     slotOffsetRef.current = slotOffset;
-    offsetRef.current = wrapOffset(offsetRef.current, spacing);
-  }, [ready, spacing, slotOffset]);
+    offsetRef.current = wrapOffset(offsetRef.current, wrapPeriodRef.current);
+  }, [ready, spacing, slotOffset, wrapFactor]);
 
   useIsomorphicLayoutEffect(() => {
     textPathsRef.current = svgRef.current ? Array.from(svgRef.current.querySelectorAll('textPath')) : [];
@@ -263,7 +288,7 @@ const CurvedLoop = ({
         velocityRef.current += (target - velocityRef.current) * (1 - Math.exp(-dt * 3));
         const step = (velocityRef.current + extra) * dt;
         if (Math.abs(step) > 0.0001) {
-          offsetRef.current = wrapOffset(offsetRef.current + step, spacingRef.current);
+          offsetRef.current = wrapOffset(offsetRef.current + step, wrapPeriodRef.current);
           applyOffset();
         }
       }
@@ -327,7 +352,7 @@ const CurvedLoop = ({
     drag.x = e.clientX;
     drag.time = now;
     drag.velocity = drag.velocity * 0.5 + (delta / dt) * 0.5;
-    offsetRef.current = wrapOffset(offsetRef.current + delta, spacingRef.current);
+    offsetRef.current = wrapOffset(offsetRef.current + delta, wrapPeriodRef.current);
     applyOffset();
   };
 
@@ -446,7 +471,7 @@ const CurvedLoop = ({
           ) : (
             <text xmlSpace="preserve" className={className} fill={color}>
               <textPath href={`#${pathId}`} xmlSpace="preserve">
-                {accent ? repeat({ fill: separatorColor }) : plain}
+                {hasColors ? repeatColored() : accent ? repeat({ fill: separatorColor }) : plain}
               </textPath>
             </text>
           ))}

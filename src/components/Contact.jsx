@@ -274,14 +274,15 @@ export default function Contact() {
           <CurvedLoop
             marqueeText="Flame Head"
             shape="line"
-            speed={1}
+            speed={1.5}
             curveAmount={400}
             direction="left"
             fontSize={180}
             fontWeight={800}
             letterSpacing={0}
             separatorSrc={mascotSvg}
-            outline={true}
+            outline={false}
+            colors={['#E5372A', '#F36F21', '#FDA83A', '#FFF4E8']}
             scrollBoost={2}
             edgeFade={0.2}
             interactive={true}

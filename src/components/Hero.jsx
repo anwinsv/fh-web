@@ -433,7 +433,7 @@ export default function Hero({ ready = true, onClockToneChange }) {
           <div className="hero-video-scrim" aria-hidden="true" />
           <div className="hero-layer hero-layer--fire" aria-hidden="true">
             <HeadlineClone
-              line1Color="#FFF4E8"
+              line1Color="#FDA83A"
               line2Color="#FDA83A"
               className="hero-title--fire"
             />
@@ -446,7 +446,7 @@ export default function Hero({ ready = true, onClockToneChange }) {
 
           {/* Layer 2: Warm Amber (#FDA83A) diagonal sheet */}
           <div className="hero-layer hero-layer--amber" aria-hidden="true">
-            <HeadlineClone line1Color="#141414" line2Color="#E5372A" />
+            <HeadlineClone line1Color="#141414" line2Color="#FFF4E8" />
           </div>
 
           {/* Layer 3: Flame Orange (#F36F21) diagonal sheet + interactive 2D vector-grid canvas */}
