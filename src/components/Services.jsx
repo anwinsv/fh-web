@@ -69,7 +69,7 @@ export default function Services() {
     <MotionConfig reducedMotion="user">
     <section
       id="services"
-      className="serv light relative bg-[#FFF4E8] text-[#141414] min-h-screen md:min-h-[135vh] border-b border-[#141414]/20 select-none"
+      className="serv light relative z-[13] bg-[#FFF4E8] text-[#141414] min-h-screen md:min-h-[135vh] border-b border-[#141414]/20 select-none"
       style={{ backgroundColor: 'var(--ink)' }}
     >
       {/* Sticky Fullscreen Viewport so scrolling holds Services cleanly at 100vh without top/bottom bleed */}

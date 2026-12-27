@@ -45,7 +45,11 @@ export default function Process() {
         window.requestAnimationFrame(() => {
           if (containerRef.current) {
             const rect = containerRef.current.getBoundingClientRect();
-            const totalScrollable = rect.height - window.innerHeight;
+            const isDesktopMotion =
+              window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
+            const totalScrollable = isDesktopMotion
+              ? window.innerHeight * 2.2
+              : rect.height - window.innerHeight;
             if (totalScrollable > 0) {
               const scrolled = -rect.top;
               const progress = Math.min(Math.max(scrolled / totalScrollable, 0), 1);
@@ -77,7 +81,11 @@ export default function Process() {
       const rect = containerRef.current.getBoundingClientRect();
       const scrollTop = window.scrollY || window.pageYOffset;
       const containerTop = scrollTop + rect.top;
-      const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
+      const isDesktopMotion =
+        window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
+      const totalScrollable = isDesktopMotion
+        ? window.innerHeight * 2.2
+        : containerRef.current.offsetHeight - window.innerHeight;
       const targetScroll = containerTop + (index / 3.8) * totalScrollable;
       window.scrollTo({ top: targetScroll, behavior: 'smooth' });
     }
@@ -89,8 +97,7 @@ export default function Process() {
     <section
       id="process"
       ref={containerRef}
-      className="proc text-[#FFF4E8] relative"
-      style={{ height: '320vh' }}
+      className="proc proc-section text-[#FFF4E8] relative z-10"
     >
       {/* Sticky Fullscreen Viewport */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden px-4 md:px-8 lg:px-14 py-6 md:py-8">

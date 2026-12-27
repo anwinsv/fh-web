@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="touch relative min-h-screen flex flex-col justify-between bg-[#000000] text-[#FFF4E8] overflow-hidden border-t border-[#FFF4E8]/20"
+      className="touch relative z-[14] min-h-screen flex flex-col justify-between bg-[#000000] text-[#FFF4E8] overflow-hidden border-t border-[#FFF4E8]/20"
       style={{
         background: '#000',
       }}

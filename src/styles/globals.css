@@ -709,6 +709,21 @@ header#top.is-clock-dark .flat-nav-clock-city {
   background: radial-gradient(circle, rgba(255, 244, 232, 0.12) 1px, rgba(20, 20, 20, 0) 1.5px) 0 0/28px 28px, var(--canvas);
 }
 
+.proc-section {
+  height: 320vh;
+}
+
+/* Desktop parallax overlap: 80vh Showcase title card hovers over pinned Process, then BrandShowcase follows normally */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .proc-section {
+    height: 400vh;
+  }
+
+  .showcase-cover-card {
+    margin-top: -80vh;
+  }
+}
+
 /* Services Rotating Title Accent */
 .services-rotating-title .text-rotate-word:last-child {
   color: #E5372A;
