@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import RadialRevealButton from './originkit/ui/radial-reveal-button';
 import wachiniHero from '../assets/images/wachini-hero.jpg';
@@ -11,7 +11,7 @@ const PROJECTS = [
     num: '01',
     name: 'Wachini',
     category: 'Brand Identity & Collateral',
-    role: 'Brand identity, Brand collateral, Pitch deck',
+    role: 'Rebranding & Brand Identity',
     status: 'Completed',
     location: 'E-mobility Startup',
     year: '2023',
@@ -63,10 +63,7 @@ const PROJECTS = [
 ];
 
 export default function BrandShowcase({ onOpenCase }) {
-  const [cursorVisible, setCursorVisible] = useState(false);
-
   const gridRef = useRef(null);
-  const cursorRef = useRef(null);
 
   // dhk.co.za-style live viewport-relative strip expansion (avoids static offset drift on rows 3+)
   useEffect(() => {
@@ -122,45 +119,7 @@ export default function BrandShowcase({ onOpenCase }) {
     return () => mm.revert();
   }, []);
 
-  const positionCursor = (clientX, clientY) => {
-    const el = cursorRef.current;
-    if (!el) return;
-    const pad = 10;
-    const offset = 16;
-    const w = el.offsetWidth || 132;
-    const h = el.offsetHeight || 30;
-    let x = clientX + offset;
-    if (x + w > window.innerWidth - pad) {
-      x = clientX - offset - w;
-    }
-    x = Math.max(pad, Math.min(window.innerWidth - w - pad, x));
-    const y = Math.max(pad, Math.min(window.innerHeight - h - pad, clientY - 14));
-    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-  };
-
-  // Smooth floating [ view project ] orange cursor badge over grid tiles (desktop pointer)
-  useEffect(() => {
-    if (!cursorVisible) return undefined;
-
-    const onMove = (e) => {
-      if (!e.target?.closest?.('.fh-sc-media')) {
-        setCursorVisible(false);
-        return;
-      }
-      positionCursor(e.clientX, e.clientY);
-    };
-    const onScroll = () => setCursorVisible(false);
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [cursorVisible]);
-
   const handleProjectAction = (project) => {
-    setCursorVisible(false);
     if (project.slug && onOpenCase) {
       onOpenCase(project.slug);
     } else if (project.href) {
@@ -187,16 +146,11 @@ export default function BrandShowcase({ onOpenCase }) {
       <div
         ref={gridRef}
         className="fh-sc-grid"
-        onPointerLeave={() => setCursorVisible(false)}
       >
         {PROJECTS.map((project) => (
           <div
             key={project.id}
             className="fh-sc-row"
-            onClick={(e) => {
-              if (e.target.closest('button, a')) return;
-              handleProjectAction(project);
-            }}
           >
             {/* Left rail metadata */}
             <div className="fh-sc-meta">
@@ -219,7 +173,7 @@ export default function BrandShowcase({ onOpenCase }) {
                 </div>
                 <div className="fh-sc-see-more-wrap">
                   <RadialRevealButton
-                    label="See more"
+                    label="Explore Project"
                     link={project.href}
                     newTab={false}
                     onClick={(e) => {
@@ -229,7 +183,7 @@ export default function BrandShowcase({ onOpenCase }) {
                         handleProjectAction(project);
                       }
                     }}
-                    padding="10px 20px"
+                    padding="12px 24px"
                     rounded={100}
                     border={{ borderWidth: 1, borderStyle: 'solid', borderColor: '#E5372A' }}
                     colors={{
@@ -240,29 +194,21 @@ export default function BrandShowcase({ onOpenCase }) {
                     }}
                     font={{
                       fontFamily: 'var(--label)',
-                      fontSize: 13,
+                      fontSize: 13.5,
                       fontWeight: 500,
                       letterSpacing: '0.01em',
                       lineHeight: 1,
                       textAlign: 'center',
+                      whiteSpace: 'nowrap',
                     }}
-                    style={{ minHeight: 36 }}
+                    style={{ minHeight: 42, whiteSpace: 'nowrap' }}
                   />
                 </div>
               </div>
             </div>
 
             {/* Right full-bleed project visual */}
-            <div
-              className="fh-sc-media"
-              onPointerEnter={(e) => {
-                if (e.pointerType === 'mouse') {
-                  positionCursor(e.clientX, e.clientY);
-                  setCursorVisible(true);
-                }
-              }}
-              onPointerLeave={() => setCursorVisible(false)}
-            >
+            <div className="fh-sc-media">
               <div className="fh-sc-media-inner">
                 {project.image ? (
                   <img
@@ -291,15 +237,6 @@ export default function BrandShowcase({ onOpenCase }) {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Floating orange cursor badge on desktop media hover */}
-      <div
-        ref={cursorRef}
-        className={`fh-sc-cursor${cursorVisible ? ' is-visible' : ''}`}
-        aria-hidden="true"
-      >
-        [ view project ]
       </div>
     </section>
   );

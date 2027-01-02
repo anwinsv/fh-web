@@ -9,6 +9,7 @@ export default function Header({
   ready = true,
   revealMode = 'drop',
   darkClock = false,
+  onNavigate,
 }) {
   const kochiTime = useKochiClock();
   const [isVisible, setIsVisible] = useState(true);
@@ -81,9 +82,15 @@ export default function Header({
         {/* Logo Group (Mascot Icon + Brand Text) */}
         <a
           className="flat-nav-brand focus:outline-none"
-          href="#top"
+          href={onNavigate ? '/' : '#top'}
           aria-label="Flame Head Home"
-          onClick={() => isMenuOpen && setIsMenuOpen(false)}
+          onClick={(e) => {
+            if (isMenuOpen) setIsMenuOpen(false);
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('/', '');
+            }
+          }}
         >
           <img
             src={mascotSvg}
@@ -111,8 +118,15 @@ export default function Header({
           >
             <RadialRevealButton
               label="Connect"
-              link="#contact"
+              link={onNavigate ? '/#contact' : '#contact'}
               newTab={false}
+              onClick={(e) => {
+                if (isMenuOpen) setIsMenuOpen(false);
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/', '#contact');
+                }
+              }}
               padding="11px 18px"
               rounded={100}
               border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}

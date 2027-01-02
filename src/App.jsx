@@ -157,29 +157,28 @@ export default function App() {
     else lenisRef.current.start();
   }, [showPreloader, isMenuOpen]);
 
-  if (isWachiniPage) {
-    return <WachiniCaseStudy onNavigate={navigate} />;
-  }
-
   return (
     <div
       className={`min-h-screen bg-[#141414] text-[#FFF4E8] selection:bg-[#E5372A] selection:text-[#FFF4E8]${
         showPreloader && ACTIVE_PRELOADER === 'load' ? ' pl-load-running' : ''
       }`}
     >
-      {/* Initial Preloader Screen */}
-      {showPreloader && (
+      {/* Initial Preloader Screen (landing page only) */}
+      {!isWachiniPage && showPreloader && (
         <ActivePreloader onHeroStart={handleHeroStart} onComplete={handlePreloaderDone} />
       )}
 
-      {/* Navigation Header */}
+      {/* Shared Navigation Header across landing and case study pages */}
       <Header
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
         ready={heroReady}
-        darkClock={heroClockDark}
+        darkClock={isWachiniPage ? false : heroClockDark}
+        onNavigate={isWachiniPage ? navigate : undefined}
         revealMode={
-          ACTIVE_PRELOADER === 'load'
+          isWachiniPage
+            ? 'fade'
+            : ACTIVE_PRELOADER === 'load'
             ? 'split-handoff'
             : ACTIVE_PRELOADER === 'rise'
             ? 'fade'
@@ -187,23 +186,27 @@ export default function App() {
         }
       />
 
-      {/* Fullscreen Mobile/Desktop Overlay Menu */}
+      {/* Shared Fullscreen Overlay Menu */}
       <MenuOverlay
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         onNavigate={handleMenuNavigate}
       />
 
-      {/* Main Sections */}
-      <main id="top">
-        <Hero ready={heroReady} onClockToneChange={setHeroClockDark} />
-        <Introduction />
-        <Process />
-        <ShowcaseTransition />
-        <BrandShowcase onOpenCase={(slug) => navigate(`/cases/${slug}`)} />
-        <Services />
-        <Contact />
-      </main>
+      {/* Route View */}
+      {isWachiniPage ? (
+        <WachiniCaseStudy onNavigate={navigate} />
+      ) : (
+        <main id="top">
+          <Hero ready={heroReady} onClockToneChange={setHeroClockDark} />
+          <Introduction />
+          <Process />
+          <ShowcaseTransition />
+          <BrandShowcase onOpenCase={(slug) => navigate(`/cases/${slug}`)} />
+          <Services />
+          <Contact />
+        </main>
+      )}
     </div>
   );
 }

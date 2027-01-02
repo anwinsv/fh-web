@@ -1,76 +1,44 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import mascotSvg from '../assets/images/fh_mascot.svg';
 import wachiniHero from '../assets/images/wachini-hero.jpg';
-import slideCover from '../assets/images/wachini/slide-01-cover.jpg';
-import slideVision from '../assets/images/wachini/slide-02-vision.jpg';
-import slideN1 from '../assets/images/wachini/slide-07-n1.jpg';
-import slideN1Mint from '../assets/images/wachini/slide-08-n1-mint.jpg';
-import slideN1Grey from '../assets/images/wachini/slide-09-n1-grey.jpg';
-import slideN2 from '../assets/images/wachini/slide-10-n2.jpg';
-import slideN2White from '../assets/images/wachini/slide-11-n2-white.jpg';
-import slideEcosystem from '../assets/images/wachini/slide-14-ecosystem.jpg';
-import slideConcept from '../assets/images/wachini/slide-16-concept.jpg';
-import RadialRevealButton from './originkit/ui/radial-reveal-button';
+import img1 from '../assets/images/wachini/img-1.jpg';
+import img2 from '../assets/images/wachini/img-2.jpg';
+import img3 from '../assets/images/wachini/img-3.jpg';
+import logoAnatomy from '../assets/images/wachini/logo-anatomy.jpg';
+import logoLockup from '../assets/images/wachini/logo-lockup.png';
+import colorwayRed from '../assets/images/wachini/colorway-red.png';
+import colorwayAmber from '../assets/images/wachini/colorway-amber.png';
+import lockupDarkWR from '../assets/images/wachini/lockup-dark-white-red.jpg';
+import lockupDarkWY from '../assets/images/wachini/lockup-dark-white-yellow.jpg';
+import lockupDarkYW from '../assets/images/wachini/lockup-dark-yellow-white.jpg';
+import lockupLightBR from '../assets/images/wachini/lockup-light-black-red.jpg';
+import lockupLightBY from '../assets/images/wachini/lockup-light-black-yellow.jpg';
+import lockupLightYB from '../assets/images/wachini/lockup-light-yellow-black.jpg';
+import refineN1 from '../assets/images/wachini/refine-n1.jpg';
+import refineN2 from '../assets/images/wachini/refine-n2.jpg';
+import refineBefore from '../assets/images/wachini/refine-before.jpg';
 import './WachiniCaseStudy.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SPECS = [
-  { label: 'Role', value: 'Brand Identity, Visual Direction, Pitch Deck Design & Asset Compositing' },
-  { label: 'Scope', value: 'Rebrand · Logo System · Color System · Custom Iconography · 18-Slide Pitch Deck · Product Photo Rebranding' },
-  { label: 'Year', value: '2023' },
-  { label: 'Timeline', value: '1 Month' },
-  { label: 'Outcome', value: 'Launched 2 electric cycle models; later acquired by a larger company' },
-];
-
-const DECK_CARDS = [
-  {
-    id: 'n1',
-    num: '01',
-    tag: 'N1 — ROAD BIKE',
-    title: 'Speed & agility',
-    body: 'Forward-leaning italic typography, speed chevrons, and oversized translucent N1 watermarks behind the frame.',
-    primaryImg: slideN1,
-    secondaryImg: slideN1Mint,
-    altPrimary: 'Wachini N1 Road Bike pitch deck slide',
-    altSecondary: 'Wachini N1 Road Bike features slide in mint colorway',
-  },
-  {
-    id: 'n2',
-    num: '02',
-    tag: 'N2 — CITY BIKE',
-    title: 'Comfort & control',
-    body: 'Grounded upright bold typography, subtle skyline accents, and clean structural linework for urban commuting.',
-    primaryImg: slideN2,
-    secondaryImg: slideN2White,
-    altPrimary: 'Wachini N2 City Bike pitch deck slide',
-    altSecondary: 'Wachini N2 City Bike features slide in white colorway',
-  },
-  {
-    id: 'eco',
-    num: '03',
-    tag: 'WACHINIVERSE & FINISH',
-    title: 'Ecosystem system',
-    body: 'Six custom line-art icons bridging taillight red into cheetah-coat amber — paired below with the N1 matte-grey frame finish.',
-    primaryImg: slideEcosystem,
-    secondaryImg: slideN1Grey,
-    altPrimary: 'Wachiniverse ecosystem slide with custom gradient icons',
-    altSecondary: 'Wachini N1 frame variant in matte grey',
-  },
+const LOCKUP_VARIANTS = [
+  { src: lockupDarkWR, alt: 'Wachini white and red lockup on black', tone: 'dark' },
+  { src: lockupLightBR, alt: 'Wachini black and red lockup on white', tone: 'light', padded: true },
+  { src: lockupDarkWY, alt: 'Wachini white and amber yellow lockup on black', tone: 'dark' },
+  { src: lockupLightBY, alt: 'Wachini black and amber yellow lockup on white', tone: 'light' },
+  { src: lockupDarkYW, alt: 'Wachini amber yellow and white lockup on black', tone: 'dark' },
+  { src: lockupLightYB, alt: 'Wachini amber yellow and black lockup on white', tone: 'light' },
 ];
 
 const COLORWAYS = [
   {
-    name: 'Primary — Stealth Black & Taillight Red',
-    body: "Red sits at the very tip of the cheetah's tail — a nod to an EV tail lamp leaving a sharp light trail in the dark. The same red carries across the forward-leaning W in the wordmark and into NOW. of the tagline.",
-    swatches: ['#0D0D0D', '#E5372A'],
+    src: colorwayRed,
+    alt: 'Wachini primary color palette: dark #241F21, light #FFFCFC, and secondary red #BD2E37',
   },
   {
-    name: 'Alternate — Cheetah Coat Amber',
-    body: "Inspired directly by the warmth of a cheetah's coat, giving the identity a high-energy secondary palette without losing sharpness.",
-    swatches: ['#FDA83A', '#141414'],
+    src: colorwayAmber,
+    alt: 'Wachini alternate color palette: dark #241F21, light #FFFCFC, and secondary amber yellow #EFB118',
   },
 ];
 
@@ -80,7 +48,7 @@ export default function WachiniCaseStudy({ onNavigate }) {
   useEffect(() => {
     document.title = 'Wachini — Case Study | Flame Head';
     return () => {
-      document.title = 'Flame Head — Design Studio';
+      document.title = 'Flame Head — One spark away from extraordinary';
     };
   }, []);
 
@@ -91,9 +59,8 @@ export default function WachiniCaseStudy({ onNavigate }) {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // Masked line & block entrance reveals mirroring reference choreography
         gsap.from('.wcs-reveal', {
-          y: 28,
+          y: 26,
           opacity: 0,
           duration: 0.72,
           stagger: 0.08,
@@ -103,9 +70,9 @@ export default function WachiniCaseStudy({ onNavigate }) {
 
         gsap.utils.toArray('.wcs-scroll-reveal').forEach((el) => {
           gsap.from(el, {
-            y: 36,
+            y: 34,
             opacity: 0,
-            duration: 0.75,
+            duration: 0.72,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -116,26 +83,10 @@ export default function WachiniCaseStudy({ onNavigate }) {
           });
         });
 
-        // Staggered 3-card deck gallery reveal
-        gsap.from('.wcs-deck-card', {
-          y: 48,
-          opacity: 0,
-          duration: 0.78,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.wcs-deck-grid',
-            start: 'top 82%',
-            once: true,
-          },
-        });
-
-        // Masked stacked line reveal on footer CTA
         gsap.from('.wcs-next-line > span', {
           yPercent: 112,
-          duration: 0.85,
-          stagger: 0.1,
+          duration: 0.82,
+          stagger: 0.09,
           ease: 'power4.out',
           clearProps: 'transform',
           scrollTrigger: {
@@ -145,13 +96,12 @@ export default function WachiniCaseStudy({ onNavigate }) {
           },
         });
 
-        // Subtle scroll-linked parallax on footer thumbnail
         gsap.fromTo(
           '.wcs-next-thumb img',
-          { scale: 1.2, yPercent: -6 },
+          { scale: 1.18, yPercent: -5 },
           {
             scale: 1.04,
-            yPercent: 6,
+            yPercent: 5,
             ease: 'none',
             scrollTrigger: {
               trigger: '.wcs-next',
@@ -176,372 +126,306 @@ export default function WachiniCaseStudy({ onNavigate }) {
   };
 
   return (
-    <div ref={pageRef} className="wcs-page">
-      {/* Light cream frosted header — stays crisp over both cream and dark imagery */}
-      <header className="wcs-nav">
-        <a
-          href="/"
-          className="wcs-nav-brand"
-          onClick={(e) => goHome(e)}
-          aria-label="Flame Head Home"
-        >
-          <img src={mascotSvg} alt="" width="30" height="36" className="wcs-nav-logo" />
-          <span className="wcs-nav-wordmark">FLAME HEAD</span>
-        </a>
-
-        <a
-          href="/#showcase"
-          className="wcs-nav-back"
-          onClick={(e) => goHome(e, '#showcase')}
-        >
-          <span className="wcs-nav-back-arrow" aria-hidden="true">←</span>
-          <span>Back to showcase</span>
-        </a>
-
-        <div className="wcs-nav-cta">
-          <RadialRevealButton
-            label="Start a project"
-            link="/#contact"
-            newTab={false}
-            onClick={(e) => goHome(e, '#contact')}
-            padding="9px 16px"
-            rounded={100}
-            border={{ borderWidth: 0, borderStyle: 'none', borderColor: 'transparent' }}
-            colors={{
-              fill: '#E5372A',
-              textColor: '#FFF4E8',
-              hoverFill: '#141414',
-              hoverTextColor: '#FFF4E8',
-            }}
-            font={{
-              fontFamily: 'var(--label)',
-              fontSize: 12,
-              fontWeight: 500,
-              letterSpacing: '0.02em',
-              lineHeight: 1,
-              textAlign: 'center',
-            }}
-            style={{ minHeight: 34 }}
-          />
-        </div>
-      </header>
-
-      <main className="wcs-main">
-        {/* HERO + STICKY EDITORIAL SPLIT (mirroring brandonyasin.com/cases/louis-vuitton) */}
-        <section className="wcs-hero">
-          <div className="wcs-hero-left">
-            <div className="wcs-eyebrow wcs-reveal">
-              <b>01</b>
-              <span>Case study</span>
-            </div>
-            <h1 className="wcs-title wcs-reveal">wachini</h1>
-            <p className="wcs-tagline wcs-reveal">
-              <em>Future. Now.</em>
-            </p>
-
+    <main ref={pageRef} className="wcs-page">
+      {/* HERO + STICKY EDITORIAL SPLIT */}
+      <section className="wcs-hero">
+        <div className="wcs-hero-left">
+          <div className="wcs-hero-heading">
+            <h1 className="wcs-title wcs-reveal">Wachini</h1>
+            <p className="wcs-tagline wcs-reveal">E-mobility Startup</p>
             <div className="wcs-hero-meta wcs-reveal">
-              <div>
-                <span>E-mobility Startup</span>
-                <span>2023 · 1 Month</span>
-              </div>
-              <div>
-                <span>Brand Identity</span>
-                <span>Collateral &amp; Pitch Deck</span>
-              </div>
+              <span className="wcs-meta-value">Rebranding &amp; Brand Identity</span>
+              <span className="wcs-meta-value">Completed</span>
+            </div>
+            <div className="wcs-hero-index wcs-reveal">
+              <b>01</b>
+              <span>&lt;case_study&gt;</span>
             </div>
           </div>
+        </div>
 
-          <div className="wcs-hero-right">
+        <div className="wcs-hero-right">
+          <div className="wcs-hero-intro">
             <figure className="wcs-hero-media wcs-reveal">
               <img
                 src={wachiniHero}
-                alt="Wachini electric cycle studio profile with glowing taillight and rims"
+                alt="Wachini electric cycle studio profile"
               />
             </figure>
 
-            <div className="wcs-desc wcs-scroll-reveal">
-              <p className="wcs-lead">
-                Rebranding an electric cycle startup into a bold, unmistakable mobility brand.
-                A full rebrand, custom geometric identity, and 18-slide pitch deck crafted in
-                one month — built to look as fast as the bikes were engineered to be.
-              </p>
-
-              <dl className="wcs-specs">
-                {SPECS.map((item) => (
-                  <div key={item.label} className="wcs-spec-row">
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="wcs-lead wcs-reveal">
+              Rebranding an electric cycle startup and designing visual direction and business creatives.
+            </p>
           </div>
-        </section>
 
-        {/* 01. FULL-WIDTH COVER & DISCOVER */}
-        <section className="wcs-band wcs-scroll-reveal">
-          <figure className="wcs-wide-media">
+          <figure className="wcs-desc-media wcs-scroll-reveal">
             <img
-              src={slideCover}
-              alt="Wachini Pitch Deck cover pairing the white and red leaping cheetah lockup with a drop-bar handlebar close-up"
+              src={img1}
+              alt="Wachini mint electric cycle showing the rebranded mark on the frame"
             />
           </figure>
-          <div className="wcs-caption">
-            <span>
-              <b>01.</b> Discover — Finding the Pulse Behind the Name
-            </span>
-            <span>Pitch deck cover · 18 slides</span>
+        </div>
+      </section>
+
+      {/* The brief + 01 /Discover */}
+      <section className="wcs-band wcs-scroll-reveal">
+        <div className="wcs-pair-media">
+          <figure className="wcs-pair-landscape">
+            <img
+              src={img2}
+              alt="Wachini electric motorcycle concept with white tank and cheetah mark"
+            />
+          </figure>
+          <figure className="wcs-pair-portrait">
+            <img
+              src={img3}
+              alt="Dark electric road bike with amber headlight and red taillight reflecting on a glossy floor"
+            />
+          </figure>
+        </div>
+        <div className="wcs-caption">
+          <span className="lab">
+            <b>01</b>
+            <span>/Discover</span>
+          </span>
+        </div>
+
+        <h2 className="wcs-h2 wcs-brief-title">The brief</h2>
+        <div className="wcs-editorial-grid wcs-brief-grid">
+          <div className="wcs-editorial-col">
+            <p className="wcs-body">
+              Before it became Wachini, the startup went by another name. Their product
+              direction and content were already sorted out, so they brought me in to redo the
+              brand and define its identity from the ground up.
+            </p>
           </div>
 
-          <div className="wcs-editorial-grid">
-            <div className="wcs-editorial-col">
-              <h2 className="wcs-h2">The Spark</h2>
-              <p className="wcs-body">
-                Before it was Wachini, the startup had a different name — and a look that
-                didn&apos;t match its ambition. With a clear vision and product direction already
-                on the table, they needed a fresh identity and a pitch deck that could walk into
-                a room, hold attention, and make their electric cycles look as fast and modern
-                as they were built to be.
-              </p>
-              <p className="wcs-body">
-                We had <strong>one month</strong> to rethink the brand from the ground up, give
-                it a visual signature people would remember, and package the entire story into a
-                sharp, cohesive deck.
-              </p>
-            </div>
-
-            <div className="wcs-editorial-col">
-              <h2 className="wcs-h2">Built around a cheetah</h2>
-              <p className="wcs-body">
-                The founders coined the name <strong>Wachini</strong> — inspired by East African
-                safari radio slang for a cheetah.
-              </p>
-              <p className="wcs-body">
-                That single reference immediately gave the brand a clear physical feeling: low,
-                poised, fast, and built to slice through silence. Instead of leaning into
-                predictable &ldquo;green eco-tech&rdquo; clichés, the brief pointed somewhere
-                sharper — electric mobility with the stance and energy of a performance machine.
-              </p>
-            </div>
+          <div className="wcs-editorial-col">
+            <p className="wcs-body">
+              The founders picked the name Wachini, inspired by East African safari radio slang
+              for a cheetah.
+            </p>
+            <p className="wcs-body">
+              Most electric cycle brands lean into soft greens and eco imagery. With a cheetah
+              as the starting point, I went the other way and gave the brand a sharper,
+              performance-focused look.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 02. IDENTITY, COLORWAYS & PLACEHOLDERS */}
-        <section className="wcs-band wcs-scroll-reveal">
-          <div className="wcs-split-media">
-            <div className="wcs-placeholder wcs-placeholder--anatomy">
-              <span className="wcs-ph-tag">[ Placeholder · Asset pending ]</span>
-              <strong className="wcs-ph-title">Logo Anatomy Frame</strong>
-              <p className="wcs-ph-note">
-                Annotated zoom-in on matte dark ground highlighting the hidden negative-space{' '}
-                <b>W</b> inside the torso, the faceted frame-inspired silhouette, and the
-                detached taillight-red tip.
-              </p>
-            </div>
+      {/* 02 /Explore */}
+      <section className="wcs-band wcs-scroll-reveal">
+        <div className="wcs-caption">
+          <span className="lab">
+            <b>02</b>
+            <span>/Explore</span>
+          </span>
+        </div>
 
-            <div className="wcs-split-right">
-              <figure className="wcs-frame-16x9">
-                <img
-                  src={slideVision}
-                  alt="Wachini mission and vision pitch deck slide on dark fluid backdrop"
-                />
-              </figure>
-
-              <div className="wcs-colorways">
-                {COLORWAYS.map((cw) => (
-                  <div key={cw.name} className="wcs-colorway">
-                    <div className="wcs-chips" aria-hidden="true">
-                      {cw.swatches.map((hex) => (
-                        <span key={hex} style={{ backgroundColor: hex }} />
-                      ))}
-                    </div>
-                    <strong>{cw.name}</strong>
-                    <p>{cw.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <h2 className="wcs-h2 wcs-brief-title">Challenges</h2>
+        <div className="wcs-editorial-grid wcs-brief-grid">
+          <div className="wcs-editorial-col">
+            <p className="wcs-body">
+              Drawing a cheetah that works on a bike frame meant keeping it from reading like
+              a cartoon or a sports mascot. I built the mark from flat, angled shapes that
+              match the geometry of a bike frame, so it sits naturally along the tube.
+            </p>
+            <p className="wcs-body">
+              To keep the brand distinct in the creatives, black backgrounds paired with red
+              pulled straight from the logo gave the bikes and visuals more weight and a
+              sportier feel.
+            </p>
           </div>
 
-          <div className="wcs-caption">
-            <span>
-              <b>02.</b> Explore &amp; Craft — Turning Speed Into a System
-            </span>
-            <span>Mark, hidden &ldquo;W&rdquo; &amp; colorways</span>
+          <div className="wcs-editorial-col">
+            <p className="wcs-body">
+              Early rounds tested a bike-fork shape tucked into the cheetah&apos;s torso and a
+              separate cheetah detail inside the wordmark&apos;s C before stripping it back to
+              the cleaner final mark.
+            </p>
           </div>
+        </div>
+      </section>
 
-          <div className="wcs-editorial-grid">
-            <div className="wcs-editorial-col">
-              <h2 className="wcs-h2">Two visual questions</h2>
-              <ol className="wcs-num-list">
-                <li>
-                  <strong>How do you make a cheetah feel engineered, not illustrated?</strong>{' '}
-                  Soft curves felt too organic; aggressive sports-mascot lines felt dated. The
-                  answer was faceted, angular geometry — crisp cuts that mirror the silhouette
-                  of a modern aluminium and carbon bike frame.
-                </li>
-                <li>
-                  <strong>
-                    How do you present electric cycles so they look bold inside a dark pitch
-                    deck?
-                  </strong>{' '}
-                  Leaning heavily into matte black backgrounds and high-voltage red accents
-                  turned every slide into a stage for the bikes — moody, high-contrast, and
-                  unapologetically sporty.
-                </li>
-              </ol>
-            </div>
+      {/* 03 /Create — Finished identity system */}
+      <section className="wcs-band wcs-scroll-reveal">
+        <div className="wcs-split-media">
+          <figure className="wcs-anatomy-media">
+            <img
+              src={logoAnatomy}
+              alt="Wachini logo anatomy calling out the angled outline, hidden W negative space, and red tail tip"
+            />
+          </figure>
 
-            <div className="wcs-editorial-col">
-              <h2 className="wcs-h2">The Mark &amp; Hidden &ldquo;W&rdquo;</h2>
-              <p className="wcs-body">
-                Every line in the leaping cheetah pulls double duty. Tucked into the negative
-                space between the torso and legs sits a clean, angular <strong>&ldquo;W&rdquo;</strong>{' '}
-                — subtle enough that you catch it on a second look, structural enough that it
-                anchors the whole silhouette.
-              </p>
-              <p className="wcs-body">
-                Paired with the italicized <code>WACHINI</code> wordmark and tracked-out{' '}
-                <code>FUTURE. NOW.</code> tagline, the logo scales cleanly from tiny frame
-                decals to full-bleed presentation covers.
-              </p>
-              <div className="wcs-placeholder wcs-placeholder--strip">
-                <span className="wcs-ph-tag">[ Placeholder ]</span>
-                <span>
-                  Side-by-side lockup variants: Black/Red primary, White/Red dark-mode &amp;
-                  Amber/Black alternate
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 03. STAGGERED 3-CARD DECK GALLERY (brandonyasin 02. EDITORIAL rhythm, tightened) */}
-        <section className="wcs-band">
-          <div className="wcs-deck-grid">
-            {DECK_CARDS.map((card) => (
-              <article key={card.id} className="wcs-deck-card">
-                <div className="wcs-deck-card-head">
-                  <span className="wcs-deck-tag">
-                    <b>{card.num}</b> {card.tag}
-                  </span>
-                  <h3 className="wcs-deck-title">{card.title}</h3>
-                </div>
-
-                <figure className="wcs-deck-img">
-                  <img src={card.primaryImg} alt={card.altPrimary} />
-                </figure>
-
-                <p className="wcs-deck-body">{card.body}</p>
-
-                <figure className="wcs-deck-subimg">
-                  <img src={card.secondaryImg} alt={card.altSecondary} />
-                </figure>
-              </article>
-            ))}
-          </div>
-
-          <div className="wcs-caption">
-            <span>
-              <b>03.</b> Pitch Deck System — N1, N2 &amp; Wachiniverse
-            </span>
-            <span>Curated design-focused slides</span>
-          </div>
-        </section>
-
-        {/* 04. REFINE, FUTURE VISION & OUTCOME */}
-        <section className="wcs-band wcs-scroll-reveal">
-          <div className="wcs-refine-grid">
-            <figure className="wcs-frame-16x9 wcs-refine-main">
+          <div className="wcs-split-right">
+            <figure className="wcs-lockup-media">
               <img
-                src={slideConcept}
-                alt="Wachini Future Visions electric motorcycle concept slide"
+                src={logoLockup}
+                alt="Wachini typography system (Gotham Bold Italic, Gotham Bold, Raleway) alongside the primary black and red logo lockup on white"
               />
             </figure>
 
-            <div className="wcs-placeholder wcs-placeholder--before-after">
-              <span className="wcs-ph-tag">[ Placeholder · Asset pending ]</span>
-              <strong className="wcs-ph-title">Frame Rebrand Before / After</strong>
-              <p className="wcs-ph-note">
-                Drop-in slot for detail crops showing the Wachini mark seated on white, mint,
-                matte grey, and black frames — plus an unedited old-branding vs. rebranded
-                comparison slider.
-              </p>
+            <div className="wcs-colorways">
+              {COLORWAYS.map((cw) => (
+                <figure key={cw.alt} className="wcs-colorway-img">
+                  <img src={cw.src} alt={cw.alt} />
+                </figure>
+              ))}
             </div>
           </div>
+        </div>
 
-          <div className="wcs-caption">
-            <span>
-              <b>04.</b> Refine — Rebranding the Real World
-            </span>
-            <span>Future Visions electric motorcycle concept</span>
+        <div className="wcs-lockups-grid">
+          {LOCKUP_VARIANTS.map((item) => (
+            <figure
+              key={item.alt}
+              className={`wcs-lockup-tile wcs-lockup-tile--${item.tone}${item.padded ? ' is-padded' : ''}`}
+            >
+              <img src={item.src} alt={item.alt} />
+            </figure>
+          ))}
+        </div>
+
+        <div className="wcs-caption">
+          <span className="lab">
+            <b>03</b>
+            <span>/Create</span>
+          </span>
+        </div>
+
+        <div className="wcs-editorial-grid">
+          <div className="wcs-editorial-col">
+            <h2 className="wcs-h2">The logo</h2>
+            <p className="wcs-body">
+              The cheetah is drawn mid-stride with sharp edges. Tucked into the negative space
+              between its body and legs is a hidden W.
+            </p>
+            <p className="wcs-body">
+              It sits beside an italic WACHINI wordmark and a spaced-out FUTURE. NOW. tagline.
+              The same mark works as a small frame decal or across large brand visuals.
+            </p>
           </div>
 
-          <div className="wcs-editorial-grid">
-            <div className="wcs-editorial-col">
-              <h2 className="wcs-h2">Rolling with revisions</h2>
-              <ul className="wcs-bullet-list">
-                <li>
-                  <strong>Swapping out the old brand on existing photos:</strong> Product
-                  photography arrived carrying the startup&apos;s previous branding. Each frame
-                  was cleaned up and re-branded with the new Wachini mark so every color
-                  variant — road, city, and future concept — looked shot for the new identity
-                  from day one.
-                </li>
-                <li>
-                  <strong>Shifting specs and model names:</strong> Numbers and model names
-                  evolved more than once — including swapping the <strong>N1</strong> and{' '}
-                  <strong>N2</strong> designations as the lineup settled. Because the identity
-                  and slide grid were built modularly, every update snapped into place cleanly.
-                </li>
-              </ul>
-            </div>
-
-            <div className="wcs-editorial-col wcs-outcome-box">
-              <div className="wcs-eyebrow">
-                <b>→</b>
-                <span>The Outcome</span>
+          <div className="wcs-editorial-col">
+            <h2 className="wcs-h2">Typography</h2>
+            <p className="wcs-body">The type system pairs two geometric sans families:</p>
+            <div className="wcs-type-list">
+              <div className="wcs-type-row">
+                <strong>Main titles:</strong>{' '}
+                <span>
+                  Gotham Bold Italic, matching the forward slant of the wordmark and the speed
+                  of the mark.
+                </span>
               </div>
-              <p className="wcs-outcome-lead">
-                Full rebrand, identity system, product photo rebranding, custom iconography, and
-                the final 18-slide pitch deck — all delivered in <strong>one month</strong>.
-              </p>
-              <p className="wcs-body">
-                Wachini went on to launch <strong>two electric cycle models</strong> into the
-                market and was later <strong>acquired by a larger company</strong>.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* NEXT / BACK FOOTER (masked stacked display reveal mirroring reference footer) */}
-        <footer className="wcs-next">
-          <a
-            href="/#showcase"
-            className="wcs-next-link"
-            onClick={(e) => goHome(e, '#showcase')}
-          >
-            <div className="wcs-next-left">
-              <h2 className="wcs-next-title">
-                <span className="wcs-next-line">
-                  <span>back to</span>
+              <div className="wcs-type-row">
+                <strong>Subtitles:</strong>{' '}
+                <span>
+                  Gotham Bold (upright), keeping section breaks steady and easy to scan.
                 </span>
-                <span className="wcs-next-line">
-                  <span>showcase</span>
+              </div>
+              <div className="wcs-type-row">
+                <strong>Body and captions:</strong>{' '}
+                <span>
+                  Raleway, keeping longer copy light and readable against dark backgrounds.
                 </span>
-              </h2>
-              <div className="wcs-next-meta">
-                <span>FLAME HEAD · SELECTED WORKS</span>
-                <span>EXPLORE MORE PROJECTS ↗</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="wcs-next-thumb" aria-hidden="true">
-              <img src={wachiniHero} alt="" />
+      {/* 04 /Refine + Outcome */}
+      <section className="wcs-band wcs-scroll-reveal">
+        <div className="wcs-refine-grid">
+          <div className="wcs-refine-pair">
+            <figure className="wcs-refine-tile">
+              <img
+                src={refineN1}
+                alt="Wachini N1 Lifestyle Choice black electric cycle with rebranded frame mark"
+              />
+            </figure>
+            <figure className="wcs-refine-tile">
+              <img
+                src={refineN2}
+                alt="Wachini N2 Performance Choice white electric cycle with rebranded frame mark"
+              />
+            </figure>
+          </div>
+
+          <figure className="wcs-refine-tile wcs-refine-before">
+            <img
+              src={refineBefore}
+              alt="Unbranded matte-black electric road bike frame before logo placement"
+            />
+          </figure>
+        </div>
+
+        <div className="wcs-caption">
+          <span className="lab">
+            <b>04</b>
+            <span>/Refine</span>
+          </span>
+        </div>
+
+        <div className="wcs-editorial-grid">
+          <div className="wcs-editorial-col">
+            <p className="wcs-body">
+              A couple of practical things came up while rolling the identity across the
+              product assets.
+            </p>
+            <p className="wcs-body">
+              First, the product photos they sent over still had the old brand&apos;s logo on
+              the frames. I removed it and placed the new Wachini mark across the white, black,
+              matte grey, and mint bike variants, plus the outdoor and dark studio shots.
+            </p>
+            <p className="wcs-body">
+              Second, the numbers and model names changed a few times before the lineup
+              settled, including swapping N1 and N2 around. Keeping the layouts simple meant
+              those updates could go in without reworking the visual system.
+            </p>
+          </div>
+
+          <div className="wcs-editorial-col wcs-outcome-box">
+            <div className="lab">
+              <b>→</b>
+              <span>Outcome</span>
             </div>
-          </a>
-        </footer>
-      </main>
-    </div>
+            <p className="wcs-outcome-lead">
+              Wachini later launched two electric cycle models and was bought out by a large
+              company.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Back to showcase footer */}
+      <footer className="wcs-next">
+        <a
+          href="/#showcase"
+          className="wcs-next-link"
+          onClick={(e) => goHome(e, '#showcase')}
+        >
+          <div className="wcs-next-left">
+            <h2 className="wcs-next-title">
+              <span className="wcs-next-line">
+                <span>back to</span>
+              </span>
+              <span className="wcs-next-line">
+                <span>showcase</span>
+              </span>
+            </h2>
+            <div className="wcs-next-meta">
+              <span>Flame Head · selected works</span>
+              <span>explore more projects ↗</span>
+            </div>
+          </div>
+
+          <div className="wcs-next-thumb" aria-hidden="true">
+            <img src={wachiniHero} alt="" />
+          </div>
+        </a>
+      </footer>
+    </main>
   );
 }
